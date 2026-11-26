@@ -1,4 +1,4 @@
-<p align="center">
+@<p align="center">
   <br>
   <strong>Fabio Antonucci</strong> 
   <br>
@@ -14,7 +14,7 @@
 
 About me.
 
-#materialsengineering #musicproduction #coding #design
+#materialsengineering #musicproduction #arts #coding #tech
 
 ## How it's built
 
