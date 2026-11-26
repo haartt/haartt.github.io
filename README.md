@@ -4,9 +4,9 @@
   <br>
   <sub>Napoli, Italy</sub>
   <br><br>
-  <a href="https://haartt.github.io">
-    <img src="https://img.shields.io/badge/click-black?style=for-the-badge" alt="Click" width="220">
-  </a>
+<p align="center">
+  <img src="Resources/browser-window.png" width="760">
+</p>
   <br><br>
 </p>
 
