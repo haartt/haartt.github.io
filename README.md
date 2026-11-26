@@ -4,16 +4,9 @@
   <br>
   <sub>Napoli, Italy</sub>
   <br><br>
-
-  
-<p align="center">
-  <a href=""https://haartt.github.io">
-  <img src="Resources/browser_window.png" width="760"
-    alt="hart.github.io">
+  <a href="https://haartt.github.io">
+    <img src="Resources/browser_window.png" width="760" alt="haartt.github.io">
   </a>
-</p>
-
-
   <br><br>
 </p>
 
@@ -21,7 +14,7 @@
 
 About me.
 
-#materialsengineering #musicproduction #arts #coding #tech
+#materialsengineering #musicproduction #coding #design
 
 ## How it's built
 
