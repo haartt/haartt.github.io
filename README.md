@@ -5,7 +5,7 @@
   <sub>Napoli, Italy</sub>
   <br><br>
 <p align="center">
-  <img src="browser-window.png" width="760">
+  <img src="Resources/browser-window.png" width="760">
 </p>
   <br><br>
 </p>
