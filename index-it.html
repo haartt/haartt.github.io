@@ -1648,8 +1648,8 @@
   <script>
   // ─── Cover: pixel mosaic over the artwork ─────────────────────────────
   // Each cell of the mosaic is a square that shrinks away under the pointer,
-  // revealing the sharp artwork beneath, then pops back in a ripple that
-  // spreads from the last pointer position. The render loop only runs while
+  // revealing the sharp artwork beneath, then pops back in the same order it was
+  // uncovered, so the stroke closes from its start. The render loop only runs while
   // something is animating, so an idle cover costs nothing.
   (() => {
     const IMAGES = {
@@ -1661,7 +1661,7 @@
     const OUT_MS    = 180;   // cell shrink duration
     const IN_MS     = 320;   // cell pop-back duration
     const IDLE_MS   = 650;   // pointer still this long → mosaic closes again
-    const RIPPLE_MS = 28;    // close-ripple delay per cell of distance
+    const CLOSE_MS  = 700;   // max time for the whole trail to close again
     const INTRO_MS  = 9;     // intro wave delay per diagonal step
     const MAX_W     = 1600;
 
@@ -1671,8 +1671,9 @@
     const ctx = canvas.getContext('2d');
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    let img, small, W, H, cols, rows;
+    let img, small, W, H, IH, cols, rows, bg;
     let p, from, to, start, dur;     // per-cell: coverage 0..1 and its tween
+    let erasedAt;                    // per-cell: when the pointer uncovered it
     let intro = !reduced, raf = 0, idleTimer = 0, px = 0, py = 0;
 
     // ease-out-back: a little overshoot makes cells "pop" in
@@ -1681,21 +1682,29 @@
 
     function layout() {
       W = Math.max(1, Math.ceil(section.clientWidth));
-      H = Math.max(1, Math.round(W * img.height / img.width));
-      canvas.width = W; canvas.height = H;
+      IH = Math.max(1, Math.round(W * img.height / img.width));   // artwork height
       cols = Math.ceil(W / CELL);
-      rows = Math.ceil(H / CELL);
+      rows = Math.ceil(IH / CELL) + 2;   // 2 spare rows: cover the artwork's ragged bottom edge
+      H = rows * CELL;
+      canvas.width = W; canvas.height = H;
+      bg = getComputedStyle(document.body).backgroundColor;
       const n = cols * rows;
       p = new Float32Array(n).fill(1);
       from = new Float32Array(n).fill(1);
       to = new Float32Array(n).fill(1);
       start = new Float64Array(n);
       dur = new Float32Array(n);
+      erasedAt = new Float64Array(n);
       // one colour per cell; the image is mapped onto the fractional grid so
       // the last (partial) row and column sample the real bottom/right edge
       small = document.createElement('canvas');
       small.width = cols; small.height = rows;
-      small.getContext('2d').drawImage(img, 0, 0, W / CELL, H / CELL);
+      // page colour underneath, so transparent parts of the artwork become
+      // cells that blend into the background instead of holes
+      const sctx = small.getContext('2d');
+      sctx.fillStyle = bg;
+      sctx.fillRect(0, 0, cols, rows);
+      sctx.drawImage(img, 0, 0, W / CELL, IH / CELL);
     }
 
     function tween(i, target, delay, ms, now) {
@@ -1720,17 +1729,25 @@
       for (let y = Math.max(0, (cy | 0) - r); y <= Math.min(rows - 1, (cy | 0) + r); y++)
         for (let x = Math.max(0, (cx | 0) - r); x <= Math.min(cols - 1, (cx | 0) + r); x++) {
           const d = Math.hypot(x + 0.5 - cx, y + 0.5 - cy);
-          if (d <= RADIUS) tween(y * cols + x, 0, d * 15, OUT_MS, now); // centre first
+          if (d > RADIUS) continue;
+          const i = y * cols + x;
+          if (to[i] !== 0) erasedAt[i] = now;
+          tween(i, 0, d * 15, OUT_MS, now);   // centre first
         }
       kick();
     }
 
+    // cells close in the order they were uncovered: the start of the stroke
+    // first, replayed (compressed to CLOSE_MS at most) up to the last position
     function close() {
       const now = performance.now();
+      let t0 = Infinity, t1 = -Infinity;
+      for (let i = 0; i < p.length; i++) if (to[i] === 0) {
+        t0 = Math.min(t0, erasedAt[i]); t1 = Math.max(t1, erasedAt[i]);
+      }
+      const k = Math.min(1, CLOSE_MS / Math.max(1, t1 - t0));
       for (let i = 0; i < p.length; i++) {
-        if (to[i] !== 0) continue;
-        const d = Math.hypot((i % cols) + 0.5 - px, ((i / cols) | 0) + 0.5 - py);
-        tween(i, 1, d * RIPPLE_MS, IN_MS, now);
+        if (to[i] === 0) tween(i, 1, (erasedAt[i] - t0) * k, IN_MS, now);
       }
       kick();
     }
@@ -1749,7 +1766,12 @@
       }
 
       if (intro) ctx.clearRect(0, 0, W, H);
-      else { ctx.imageSmoothingEnabled = true; ctx.drawImage(img, 0, 0, W, H); }
+      else {
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+        ctx.imageSmoothingEnabled = true;
+        ctx.drawImage(img, 0, 0, W, IH);
+      }
 
       ctx.imageSmoothingEnabled = false;
       for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
