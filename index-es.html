@@ -494,6 +494,48 @@
     .tl-text a { color: var(--accent); text-decoration: none; }
     .tl-text a:hover { text-decoration: underline; }
 
+    /* Cert/award badges — bottom-right of a card, tooltip on hover/tap */
+    .tl-badges {
+      position:    absolute;
+      bottom:      0.9rem;
+      right:       1rem;
+      display:     flex;
+      gap:         0.5rem;
+      align-items: center;
+    }
+    .life-cert-badge {
+      position:       relative;
+      font-size:      1rem;
+      cursor:         pointer;
+      line-height:    1;
+      padding:        0.5rem;
+      margin:         -0.5rem;
+      touch-action:   manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .life-cert-badge::after {
+      content:        attr(data-tooltip);
+      position:       absolute;
+      bottom:         calc(100% + 6px);
+      right:          0;
+      white-space:    nowrap;
+      font-family:    var(--ff-mono);
+      font-size:      0.68rem;
+      color:          var(--text);
+      background:     var(--surface-2);
+      border:         1px solid var(--rule);
+      box-shadow:     var(--shadow-card);
+      padding:        0.4rem 0.6rem;
+      opacity:        0;
+      pointer-events: none;
+      transition:     opacity 0.2s;
+      z-index:        5;
+    }
+    .life-cert-badge:hover::after,
+    .life-cert-badge.active::after { opacity: 1; }
+    /* keep text clear of the badges */
+    .tl-card-stacked:has(.tl-badges) .tl-text { padding-right: 4.5rem; }
+
     /* ─────────────────────────────────────────
        POCKETCHOP — featured app, presented
        inside a macOS window frame so it reads
@@ -1003,9 +1045,9 @@
       <div class="hero-left">
         <h1 class="hero-title">Fabio<br>Antonucci</h1>
         <div class="hero-domains">
-          <span class="domain-pill mat">Materials Eng.</span>
-          <span class="domain-pill snd">Music &amp; sound</span>
-          <span class="domain-pill cod">iOS / code</span>
+          <span class="domain-pill mat">Ing. de materiales</span>
+          <span class="domain-pill snd">Música y sonido</span>
+          <span class="domain-pill cod">iOS / código</span>
         </div>
       </div>
 
@@ -1049,7 +1091,7 @@
         <button type="button" class="tl-dot-btn edu" data-index="6" role="tab" aria-selected="false" aria-label="7. Ingeniería de materiales — grado"></button>
         <button type="button" class="tl-dot-btn other" data-index="7" role="tab" aria-selected="false" aria-label="8. Vesuvius Soul Records"></button>
         <button type="button" class="tl-dot-btn edu" data-index="8" role="tab" aria-selected="false" aria-label="9. Técnico de sonido — EQF 4"></button>
-        <button type="button" class="tl-dot-btn other" data-index="9" role="tab" aria-selected="false" aria-label="10. Audio-visual"></button>
+        <button type="button" class="tl-dot-btn other" data-index="9" role="tab" aria-selected="false" aria-label="10. Audiovisual"></button>
         <button type="button" class="tl-dot-btn edu" data-index="10" role="tab" aria-selected="false" aria-label="11. Ingeniería de materiales — máster"></button>
         <button type="button" class="tl-dot-btn edu" data-index="11" role="tab" aria-selected="false" aria-label="12. Apple Developer Academy"></button>
         <button type="button" class="tl-dot-btn award" data-index="12" role="tab" aria-selected="false" aria-label="13. Swift Student Challenge — ganador"></button>
@@ -1084,18 +1126,28 @@
           <div class="tl-when">2014 — 2019</div>
           <h3 class="tl-title">Liceo Scientifico</h3>
           <p class="tl-text">Matemáticas y física en el Liceo Tito Lucrezio Caro, Nápoles.</p>
+          <div class="tl-badges">
+            <span class="life-cert-badge" data-tooltip="1.er puesto — Giochi d'Autunno, matemáticas (2015)">🏅</span>
+            <span class="life-cert-badge" data-tooltip="99/100 — casi...">📋</span>
+          </div>
         </article>
 
         <article class="tl-card-stacked edu" data-index="5">
           <div class="tl-when">Verano 2018</div>
           <h3 class="tl-title">Birmingham</h3>
           <p class="tl-text">Programa de inglés financiado por la UE en Bournville College. Cambridge C1 al año siguiente.</p>
+          <div class="tl-badges">
+            <span class="life-cert-badge" data-tooltip="Certificación Cambridge C1 de inglés (2019)">🎖️</span>
+          </div>
         </article>
 
         <article class="tl-card-stacked edu" data-index="6">
           <div class="tl-when">2019 — 2024</div>
           <h3 class="tl-title">Ingeniería de materiales — grado</h3>
           <p class="tl-text">Federico II. Tesis sobre materiales porosos fonoabsorbentes.</p>
+          <div class="tl-badges">
+            <span class="life-cert-badge" data-tooltip="Laurea triennale in Scienza e Ingegneria dei Materiali, L-9 — 101/110">🎓</span>
+          </div>
         </article>
 
         <article class="tl-card-stacked other" data-index="7">
@@ -1108,11 +1160,14 @@
           <div class="tl-when">2024 — 2025</div>
           <h3 class="tl-title">Técnico de sonido — EQF 4</h3>
           <p class="tl-text">Cualificación de la Regione Campania: mezcla, diseño de sonido, iluminación y espectáculos en vivo. Prácticas en el Teatro TAN, Nápoles.</p>
+          <div class="tl-badges">
+            <span class="life-cert-badge" data-tooltip="Cualificación EQF 4">📜</span>
+          </div>
         </article>
 
         <article class="tl-card-stacked other" data-index="9">
           <div class="tl-when">En el camino</div>
-          <h3 class="tl-title">Audio-visual</h3>
+          <h3 class="tl-title">Audiovisual</h3>
           <p class="tl-text">Visuales en tiempo real guiados por el sonido, en TouchDesigner.</p>
         </article>
 
@@ -1516,6 +1571,20 @@
 
 
 
+    // ─── Badge tap-to-show tooltip (mobile) ──────────────────────────────
+    document.querySelectorAll('.life-cert-badge').forEach(badge => {
+      badge.addEventListener('click', e => {
+        const isActive = badge.classList.contains('active');
+        document.querySelectorAll('.life-cert-badge.active').forEach(b => b.classList.remove('active'));
+        if (!isActive) badge.classList.add('active');
+        e.stopPropagation();
+      });
+    });
+    document.addEventListener('click', () => {
+      document.querySelectorAll('.life-cert-badge.active').forEach(b => b.classList.remove('active'));
+    });
+
+
     // ─── About-me timeline: click-through card stack ─────────────────────
     (function () {
       const stackEl = document.querySelector('.tl-stack');
@@ -1565,7 +1634,7 @@
       }
 
       deck.addEventListener('click', e => {
-        if (e.target.closest('a')) return;
+        if (e.target.closest('a, .life-cert-badge')) return;
         if (current < total - 1) goTo(current + 1);
       });
 

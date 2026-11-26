@@ -494,6 +494,48 @@
     .tl-text a { color: var(--accent); text-decoration: none; }
     .tl-text a:hover { text-decoration: underline; }
 
+    /* Cert/award badges — bottom-right of a card, tooltip on hover/tap */
+    .tl-badges {
+      position:    absolute;
+      bottom:      0.9rem;
+      right:       1rem;
+      display:     flex;
+      gap:         0.5rem;
+      align-items: center;
+    }
+    .life-cert-badge {
+      position:       relative;
+      font-size:      1rem;
+      cursor:         pointer;
+      line-height:    1;
+      padding:        0.5rem;
+      margin:         -0.5rem;
+      touch-action:   manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .life-cert-badge::after {
+      content:        attr(data-tooltip);
+      position:       absolute;
+      bottom:         calc(100% + 6px);
+      right:          0;
+      white-space:    nowrap;
+      font-family:    var(--ff-mono);
+      font-size:      0.68rem;
+      color:          var(--text);
+      background:     var(--surface-2);
+      border:         1px solid var(--rule);
+      box-shadow:     var(--shadow-card);
+      padding:        0.4rem 0.6rem;
+      opacity:        0;
+      pointer-events: none;
+      transition:     opacity 0.2s;
+      z-index:        5;
+    }
+    .life-cert-badge:hover::after,
+    .life-cert-badge.active::after { opacity: 1; }
+    /* keep text clear of the badges */
+    .tl-card-stacked:has(.tl-badges) .tl-text { padding-right: 4.5rem; }
+
     /* ─────────────────────────────────────────
        POCKETCHOP — featured app, presented
        inside a macOS window frame so it reads
@@ -1084,18 +1126,28 @@
           <div class="tl-when">2014 — 2019</div>
           <h3 class="tl-title">Liceo Scientifico</h3>
           <p class="tl-text">Maths and physics at Liceo Tito Lucrezio Caro, Napoli.</p>
+          <div class="tl-badges">
+            <span class="life-cert-badge" data-tooltip="1st place — Giochi d'Autunno, mathematics (2015)">🏅</span>
+            <span class="life-cert-badge" data-tooltip="99/100 — almost...">📋</span>
+          </div>
         </article>
 
         <article class="tl-card-stacked edu" data-index="5">
           <div class="tl-when">Summer 2018</div>
           <h3 class="tl-title">Birmingham</h3>
           <p class="tl-text">EU-funded English programme at Bournville College. Cambridge C1 the year after.</p>
+          <div class="tl-badges">
+            <span class="life-cert-badge" data-tooltip="Cambridge C1 English certificate (2019)">🎖️</span>
+          </div>
         </article>
 
         <article class="tl-card-stacked edu" data-index="6">
           <div class="tl-when">2019 — 2024</div>
           <h3 class="tl-title">Materials engineering — BSc</h3>
           <p class="tl-text">Federico II. Thesis on sound-absorbing porous materials.</p>
+          <div class="tl-badges">
+            <span class="life-cert-badge" data-tooltip="Laurea triennale in Scienza e Ingegneria dei Materiali, L-9 — 101/110">🎓</span>
+          </div>
         </article>
 
         <article class="tl-card-stacked other" data-index="7">
@@ -1108,6 +1160,9 @@
           <div class="tl-when">2024 — 2025</div>
           <h3 class="tl-title">Sound technician — EQF 4</h3>
           <p class="tl-text">Regione Campania qualification: mixing, sound design, lighting and live shows. Internship at Teatro TAN, Naples.</p>
+          <div class="tl-badges">
+            <span class="life-cert-badge" data-tooltip="EQF 4 qualification">📜</span>
+          </div>
         </article>
 
         <article class="tl-card-stacked other" data-index="9">
@@ -1516,6 +1571,20 @@
 
 
 
+    // ─── Badge tap-to-show tooltip (mobile) ──────────────────────────────
+    document.querySelectorAll('.life-cert-badge').forEach(badge => {
+      badge.addEventListener('click', e => {
+        const isActive = badge.classList.contains('active');
+        document.querySelectorAll('.life-cert-badge.active').forEach(b => b.classList.remove('active'));
+        if (!isActive) badge.classList.add('active');
+        e.stopPropagation();
+      });
+    });
+    document.addEventListener('click', () => {
+      document.querySelectorAll('.life-cert-badge.active').forEach(b => b.classList.remove('active'));
+    });
+
+
     // ─── About-me timeline: click-through card stack ─────────────────────
     (function () {
       const stackEl = document.querySelector('.tl-stack');
@@ -1565,7 +1634,7 @@
       }
 
       deck.addEventListener('click', e => {
-        if (e.target.closest('a')) return;
+        if (e.target.closest('a, .life-cert-badge')) return;
         if (current < total - 1) goTo(current + 1);
       });
 
