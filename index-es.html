@@ -70,6 +70,8 @@
       --snd:           #C99F6E;
       --cod:           #9C9CCB;
       --pc:            #F07C2A;
+      --edu:           #0A84FF;
+      --other:         #98989d;
       --rule:          rgba(255,255,255,0.11);
       --hover-surface: rgba(255,255,255,0.05);
       --shadow-card:   0 0 0 0.5px rgba(255,255,255,0.06), 0 8px 28px rgba(0,0,0,0.55);
@@ -95,6 +97,8 @@
       --snd:           #8c6530;
       --cod:           #4a4a9a;
       --pc:            #C55F10;
+      --edu:           #007AFF;
+      --other:         #8e8e93;
       --rule:          rgba(0,0,0,0.10);
       --hover-surface: rgba(0,0,0,0.03);
       --shadow-card:   0 0 0 0.5px rgba(0,0,0,0.04), 0 2px 6px rgba(0,0,0,0.05), 0 12px 28px rgba(0,0,0,0.07);
@@ -210,32 +214,7 @@
     .nav-links a.is-active { color: var(--text); }
     .nav-links a.is-active::before { transform: scaleX(1); }
 
-    /* Notification dot — signals news on a nav item (PocketChop is on the App Store) */
-    .nav-links a.has-dot { position: relative; }
-    .nav-links a.has-dot::after {
-      content:       "";
-      position:      absolute;
-      top:           -3px;
-      right:         -8px;
-      width:         5px;
-      height:        5px;
-      border-radius: 50%;
-      background:    var(--pc);
-    }
 
-    .theme-toggle {
-      font-family:    var(--ff-body);
-      font-weight:    500;
-      font-size:      0.72rem;
-      color:          var(--text);
-      background:     transparent;
-      border:         0.5px solid var(--rule);
-      border-radius:  6px;
-      padding:        0.3rem 0.65rem;
-      cursor:         pointer;
-      transition:     background 0.15s;
-    }
-    .theme-toggle:hover { background: var(--hover-surface); }
 
     .nav-lang { display: flex; gap: 0.55rem; align-items: center; }
     .nav-lang a {
@@ -304,18 +283,6 @@
       margin-top: 1.4rem;
       flex-wrap:  wrap;
     }
-    .domain-pill {
-      font-family:    var(--ff-body);
-      font-weight:    600;
-      font-size:      0.72rem;
-      letter-spacing: 0.01em;
-      padding:        0.32rem 0.7rem;
-      border:         0.5px solid;
-      border-radius:  7px;
-    }
-    .domain-pill.mat { color: var(--mat); border-color: var(--mat); }
-    .domain-pill.snd { color: var(--snd); border-color: var(--snd); }
-    .domain-pill.cod { color: var(--cod); border-color: var(--cod); }
 
     .hero-desc {
       font-size:   clamp(0.95rem, 1.3vw, 1.08rem);
@@ -342,22 +309,6 @@
       font-size: 0.55rem;
     }
 
-    /* Small SSC ribbon linking straight to PocketChop */
-    .hero-award {
-      display:        inline-flex;
-      align-items:    center;
-      gap:            0.5rem;
-      font-family:    var(--ff-body);
-      font-weight:    600;
-      font-size:      0.78rem;
-      color:          var(--pc);
-      text-decoration: none;
-      border:         0.5px solid var(--pc);
-      border-radius:  8px;
-      padding:        0.45rem 0.85rem;
-      transition:     background 0.15s, color 0.15s;
-    }
-    .hero-award:hover { background: var(--pc); color: #fff; }
 
     /* ─────────────────────────────────────────
        SECTION SHARED STYLES
@@ -418,10 +369,6 @@
       cursor:        pointer;
       transition:    opacity 0.15s, transform 0.15s;
     }
-    .tl-dot-btn.mat { background: var(--mat); }
-    .tl-dot-btn.snd { background: var(--snd); }
-    .tl-dot-btn.cod { background: var(--cod); }
-    .tl-dot-btn.pc  { background: var(--pc);  }
     .tl-dot-btn:hover     { opacity: 0.75; }
     .tl-dot-btn.is-seen   { opacity: 0.7; }
     .tl-dot-btn.is-active { opacity: 1; transform: scale(1.4); }
@@ -453,20 +400,46 @@
       opacity:   1;
       z-index:   10;
     }
-    .tl-card-stacked.is-current:hover { background: var(--surface-2); }
     .tl-deck.at-end .tl-card-stacked.is-current { cursor: default; }
 
-    .tl-card-stacked.is-peek-1 { transform: translateY(10px) scale(0.97) rotate(-1deg);   opacity: 1;    z-index: 9; pointer-events: none; }
-    .tl-card-stacked.is-peek-2 { transform: translateY(18px) scale(0.94) rotate(1.4deg);  opacity: 0.85; z-index: 8; pointer-events: none; }
-    .tl-card-stacked.is-peek-3 { transform: translateY(25px) scale(0.91) rotate(-1.8deg); opacity: 0.6;  z-index: 7; pointer-events: none; }
-    .tl-card-stacked.is-hidden { transform: translateY(30px) scale(0.9);                  opacity: 0;    z-index: 1; pointer-events: none; }
-    .tl-card-stacked.is-prev   { transform: translateX(-115%) rotate(-6deg);              opacity: 0;    z-index: 11; pointer-events: none; }
+    .tl-card-stacked.is-peek-1 { transform: translateY(8px)  scale(0.97); opacity: 0.7; z-index: 9; pointer-events: none; }
+    .tl-card-stacked.is-peek-2 { transform: translateY(16px) scale(0.94); opacity: 0.4; z-index: 8; pointer-events: none; }
+    .tl-card-stacked.is-peek-3,
+    .tl-card-stacked.is-hidden { transform: translateY(20px) scale(0.92); opacity: 0;   z-index: 1; pointer-events: none; }
+    .tl-card-stacked.is-prev   { transform: translateY(-8px);             opacity: 0;   z-index: 11; pointer-events: none; }
+
+    /* category colours: dot, card tint, date label */
+    .tl-card-stacked.edu,   .tl-dot-btn.edu,   .tl-legend .edu   { --c: var(--edu);  }
+    .tl-card-stacked.other, .tl-dot-btn.other, .tl-legend .other { --c: var(--other); }
+    .tl-card-stacked.award, .tl-dot-btn.award { --c: var(--pc);   }
+    .tl-dot-btn { background: var(--c, var(--muted)); }
+    .tl-card-stacked {
+      background:   color-mix(in srgb, var(--c, transparent) 10%, var(--surface));
+      border-color: color-mix(in srgb, var(--c, var(--rule)) 45%, var(--rule));
+    }
+    .tl-card-stacked.is-current:hover { background: color-mix(in srgb, var(--c, transparent) 15%, var(--surface)); }
+    .tl-card-stacked .tl-when { color: var(--c, var(--muted)); }
+
+    .tl-legend {
+      margin-left: auto;
+      display:     flex;
+      flex-wrap:   wrap;
+      gap:         0.9rem;
+      font-family: var(--ff-mono);
+      font-size:   0.68rem;
+      color:       var(--muted);
+    }
+    .tl-legend span { display: inline-flex; align-items: center; gap: 0.35rem; }
+    .tl-legend span::before {
+      content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--c);
+    }
 
     /* prev/next + counter, under the deck */
     .tl-controls {
       position:    relative;
       z-index:     20;
       display:     flex;
+      flex-wrap:   wrap;
       align-items: center;
       gap:         1rem;
       margin-top:  1.6rem;
@@ -474,8 +447,8 @@
     .tl-nav-btn {
       width:          2.25rem;
       height:         2.25rem;
-      border-radius:  50%;
-      border:         0.5px solid var(--rule);
+      border-radius:  0;
+      border:         1px solid var(--rule);
       background:     var(--surface);
       color:          var(--text);
       font-size:      1.1rem;
@@ -494,10 +467,6 @@
       letter-spacing: 0.05em;
       color:          var(--muted);
       min-width:      3.2rem;
-    }
-    .tl-hint {
-      font-size: 0.8rem;
-      color:     var(--muted);
     }
 
     .tl-when {
@@ -524,121 +493,6 @@
     .tl-text strong { color: var(--text); font-weight: 600; }
     .tl-text a { color: var(--accent); text-decoration: none; }
     .tl-text a:hover { text-decoration: underline; }
-
-    /* compact variant for short life moments */
-    .tl-card-stacked--minor { padding: 1rem 1.5rem 0.95rem; }
-    .tl-card-stacked--minor .tl-title { font-size: 1.05rem; }
-
-    .tl-tags {
-      display:    flex;
-      flex-wrap:  wrap;
-      gap:        0.35rem;
-      margin-top: 0.9rem;
-    }
-    .tl-tag {
-      font-family:    var(--ff-body);
-      font-weight:    500;
-      font-size:      0.7rem;
-      padding:        0.24rem 0.6rem;
-      border:         0.5px solid var(--rule);
-      border-radius:  6px;
-      color:          var(--muted);
-    }
-
-    /* Cert/award badge row — bottom-right of a card, tooltip on hover/tap */
-    .tl-badges {
-      position:    absolute;
-      bottom:      0.9rem;
-      right:       1rem;
-      display:     flex;
-      gap:         0.5rem;
-      align-items: center;
-    }
-    .life-cert-badge {
-      position:       relative;
-      font-size:      1rem;
-      cursor:         pointer;
-      line-height:    1;
-      padding:        0.5rem;
-      margin:         -0.5rem;
-      touch-action:   manipulation;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .life-cert-badge::after {
-      content:        attr(data-tooltip);
-      position:       absolute;
-      bottom:         calc(100% + 6px);
-      right:          0;
-      white-space:    nowrap;
-      font-family:    var(--ff-body);
-      font-weight:    500;
-      font-size:      0.68rem;
-      color:          var(--text);
-      background:     var(--surface-2);
-      border:         0.5px solid var(--rule);
-      border-radius:  7px;
-      box-shadow:     var(--shadow-card);
-      padding:        0.3rem 0.6rem;
-      opacity:        0;
-      pointer-events: none;
-      transition:     opacity 0.2s;
-      z-index:        5;
-    }
-    .life-cert-badge:hover::after  { opacity: 1; }
-    .life-cert-badge.active::after { opacity: 1; }
-
-    /* ─────────────────────────────────────────
-       FIELDS — where the story lands today.
-       Four skill-field cards closing the journey.
-    ───────────────────────────────────────── */
-    .fields-head {
-      font-family:    var(--ff-display);
-      font-weight:    700;
-      font-size:      1.4rem;
-      letter-spacing: -0.015em;
-      margin:         3.2rem 0 0.4rem;
-    }
-    .fields-sub {
-      font-size:     0.9rem;
-      color:         var(--muted);
-      margin-bottom: 1.5rem;
-    }
-    .fields-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap:     1rem;
-    }
-    .field-card {
-      background:    var(--surface);
-      border:        0.5px solid var(--rule);
-      border-radius: var(--radius);
-      box-shadow:    var(--shadow-card);
-      padding:       1.3rem 1.4rem;
-      border-top:    3px solid var(--rule);
-    }
-    .field-card.mat { border-top-color: var(--mat); }
-    .field-card.snd { border-top-color: var(--snd); }
-    .field-card.cod { border-top-color: var(--cod); }
-    .field-card.vis { border-top-color: var(--accent); }
-
-    .field-title {
-      font-family:    var(--ff-display);
-      font-weight:    700;
-      font-size:      1rem;
-      letter-spacing: -0.01em;
-      margin-bottom:  0.7rem;
-    }
-    .field-list {
-      font-size:   0.82rem;
-      line-height: 1.75;
-      color:       var(--muted);
-    }
-    .langs-note {
-      margin-top:  1.5rem;
-      font-size:   0.82rem;
-      color:       var(--muted);
-    }
-    .langs-note b { color: var(--text); font-weight: 600; }
 
     /* ─────────────────────────────────────────
        POCKETCHOP — featured app, presented
@@ -681,17 +535,6 @@
 
     .pc-body { padding: 2.5rem; }
 
-    .featured-badge {
-      display:        inline-block;
-      font-family:    var(--ff-body);
-      font-weight:    600;
-      font-size:      0.75rem;
-      padding:        0.34rem 0.8rem;
-      border:         0.5px solid var(--pc);
-      border-radius:  8px;
-      color:          var(--pc);
-      margin-bottom:  1.8rem;
-    }
     .featured-layout {
       display:     grid;
       grid-template-columns: 1fr 1.1fr;
@@ -765,45 +608,12 @@
     }
     .featured-section-text strong { color: var(--text); font-weight: 600; }
 
-    /* CTA row — filled primary, bordered secondaries */
     .pc-cta-row {
       display:   flex;
       flex-wrap: wrap;
       gap:       0.6rem;
       margin-top: 2rem;
     }
-    .pc-btn {
-      display:        inline-block;
-      font-family:    var(--ff-body);
-      font-weight:    600;
-      font-size:      0.8rem;
-      text-decoration: none;
-      border-radius:  8px;
-      padding:        0.55rem 1.1rem;
-      border:         0.5px solid var(--pc);
-      color:          var(--pc);
-      background:     transparent;
-      cursor:         pointer;
-      transition:     background 0.15s, color 0.15s, opacity 0.15s;
-    }
-    .pc-btn:hover { background: var(--pc); color: #fff; }
-    .pc-btn--primary {
-      background: var(--pc);
-      color:      #fff;
-    }
-    .pc-btn--primary:hover { opacity: 0.85; }
-    .pc-btn--soon {
-      color:        var(--muted);
-      border-color: var(--rule);
-      opacity:      0.7;
-      cursor:       default;
-    }
-    .pc-btn--soon:hover { background: transparent; color: var(--muted); }
-    .pc-btn--ghost {
-      color:        var(--text);
-      border-color: var(--rule);
-    }
-    .pc-btn--ghost:hover { background: var(--hover-surface); color: var(--text); }
 
     /* ─────────────────────────────────────────
        ACADEMY APPS — responsive card grid.
@@ -864,26 +674,59 @@
       gap:       0.4rem;
       flex-wrap: wrap;
     }
-    .app-link {
-      font-family:     var(--ff-body);
-      font-weight:     600;
-      font-size:       0.68rem;
+
+    /* ─────────────────────────────────────────
+       BUTTONS & LABELS — one element for every
+       pill, badge and button on the page:
+       square corners, hairline, monospace.
+    ───────────────────────────────────────── */
+    .domain-pill, .hero-award, .featured-badge,
+    .pc-btn, .app-link, .theme-toggle {
+      display:         inline-flex;
+      align-items:     center;
+      gap:             0.45rem;
+      font-family:     var(--ff-mono);
+      font-weight:     500;
+      font-size:       0.72rem;
+      letter-spacing:  0.02em;
+      line-height:     1;
+      padding:         0.55rem 0.8rem;
+      border:          1px solid var(--rule);
+      border-radius:   0;
+      color:           var(--text);
+      background:      transparent;
       text-decoration: none;
-      border:          0.5px solid;
-      border-radius:   6px;
-      padding:         0.24rem 0.6rem;
-      transition:      background 0.15s, color 0.15s;
+      white-space:     nowrap;
+      cursor:          pointer;
+      transition:      background 0.15s, border-color 0.15s, opacity 0.15s;
     }
-    .app-link--gh    { color: var(--text); border-color: var(--rule); }
-    .app-link--gh:hover { background: var(--hover-surface); }
-    .app-link--tf    { color: var(--cod); border-color: var(--cod); }
-    .app-link--tf:hover { background: var(--cod); color: var(--bg); }
-    .app-link--store { color: var(--mat); border-color: var(--mat); }
-    .app-link--store:hover { background: var(--mat); color: var(--bg); }
+    .domain-pill, .featured-badge { cursor: default; }
+    .hero-award:hover, .pc-btn:hover, .app-link:hover, .theme-toggle:hover {
+      background:   var(--hover-surface);
+      border-color: var(--muted);
+    }
+    /* domain colour survives as a small square marker */
+    .domain-pill::before {
+      content:    "";
+      width:      6px;
+      height:     6px;
+      background: currentColor;
+    }
+    .domain-pill.mat::before { background: var(--mat); }
+    .domain-pill.snd::before { background: var(--snd); }
+    .domain-pill.cod::before { background: var(--cod); }
+    .featured-badge { margin-bottom: 1.8rem; }
+    .pc-btn--primary,
+    .pc-btn--primary:hover {
+      background:   var(--text);
+      border-color: var(--text);
+      color:        var(--bg);
+    }
+    .pc-btn--primary:hover { opacity: 0.85; }
+    .app-link { padding: 0.4rem 0.6rem; font-size: 0.68rem; }
     .app-link--disabled {
       color:          var(--muted);
-      border-color:   var(--rule);
-      opacity:        0.35;
+      opacity:        0.4;
       pointer-events: none;
     }
 
@@ -893,19 +736,23 @@
     .hscroll-wrap {
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
-      scrollbar-width: thin;
-      scrollbar-color: var(--rule) transparent;
       padding-bottom: 1rem;
-      margin: 0 -2rem;   /* let the track bleed to the shell edges */
+      /* full-bleed: track runs edge to edge of the window, content stays
+         aligned with the page column via the track's padding */
+      margin-left: calc(50% - 50vw);
+      width:       100vw;
     }
-    .hscroll-wrap::-webkit-scrollbar       { height: 2px; }
-    .hscroll-wrap::-webkit-scrollbar-track { background: transparent; }
-    .hscroll-wrap::-webkit-scrollbar-thumb { background: var(--rule); }
+    /* --gutter: same inset as the track padding, so cards and scrollbar
+       both line up with the page column */
+    .hscroll-wrap { --gutter: max(2rem, calc((100vw - 1120px) / 2 + 2rem)); }
+    .hscroll-wrap::-webkit-scrollbar       { height: 3px; }
+    .hscroll-wrap::-webkit-scrollbar-track { background: var(--rule); margin: 0 var(--gutter); }
+    .hscroll-wrap::-webkit-scrollbar-thumb { background: var(--muted); }
 
     .hscroll-track {
       display: flex;
       width:   max-content;
-      padding: 0 2rem;
+      padding: 0 var(--gutter);
     }
     .release-card {
       width:        clamp(260px, 26vw, 300px);
@@ -919,6 +766,60 @@
       height:        352px !important; /* lock box — Spotify JS auto-resizes track embeds otherwise */
       border:        0;
       border-radius: 12px;
+    }
+
+    /* ─────────────────────────────────────────
+       GITHUB — pinned repositories, same card
+       language as the rest of the page.
+    ───────────────────────────────────────── */
+    .repo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap:     1rem;
+    }
+    .repo-card {
+      background:    var(--surface);
+      border:        0.5px solid var(--rule);
+      border-radius: var(--radius);
+      box-shadow:    var(--shadow-card);
+      padding:       1.3rem 1.4rem;
+      display:       flex;
+      flex-direction: column;
+      gap:           0.6rem;
+      text-decoration: none;
+      color:         var(--text);
+      transition:    background 0.15s;
+    }
+    .repo-card:hover { background: var(--surface-2); }
+    .repo-name {
+      display:        flex;
+      align-items:    center;
+      gap:            0.5rem;
+      font-family:    var(--ff-display);
+      font-weight:    600;
+      font-size:      0.98rem;
+      letter-spacing: -0.01em;
+      word-break:     break-word;
+    }
+    .repo-name svg { width: 16px; height: 16px; flex-shrink: 0; color: var(--muted); }
+    .repo-desc {
+      font-size:   0.82rem;
+      line-height: 1.65;
+      color:       var(--muted);
+    }
+    .repo-lang {
+      margin-top:  auto;
+      display:     flex;
+      align-items: center;
+      gap:         0.4rem;
+      font-size:   0.75rem;
+      color:       var(--muted);
+    }
+    .repo-lang i {
+      width:         10px;
+      height:        10px;
+      border-radius: 50%;
+      background:    var(--lang);
     }
 
     /* ─────────────────────────────────────────
@@ -987,8 +888,7 @@
       max-width:  1120px;
       margin:     0 auto;
     }
-    .footer-left,
-    .footer-time {
+    .footer-left {
       font-family: var(--ff-body);
       font-weight: 500;
       font-size:   0.7rem;
@@ -1035,16 +935,12 @@
 
       section.content-section, #pocketchop { padding: 3rem 0; }
 
-      .tl-card-stacked.is-peek-1 { transform: translateY(7px)  scale(0.97) rotate(-0.8deg); }
-      .tl-card-stacked.is-peek-2 { transform: translateY(12px) scale(0.94) rotate(1deg);    }
-      .tl-card-stacked.is-peek-3 { transform: translateY(16px) scale(0.91) rotate(-1.2deg); }
-      .tl-hint { display: none; }
 
       .pc-body { padding: 1.5rem 1.25rem; }
       .featured-layout { grid-template-columns: 1fr; gap: 2.2rem; }
 
-      .hscroll-wrap  { margin: 0 -1.15rem; }
-      .hscroll-track { padding: 0 1.15rem; }
+      .hscroll-wrap  { --gutter: 1.15rem; }
+      .repo-grid     { grid-template-columns: 1fr; }
     }
 
   </style>
@@ -1072,9 +968,10 @@
 
     <div class="nav-links">
       <a href="#journey">Trayectoria</a>
-      <a href="#pocketchop" class="has-dot">PocketChop</a>
+      <a href="#pocketchop">PocketChop</a>
       <a href="#projects">Apps</a>
       <a href="#music">Música</a>
+      <a href="#github">GitHub</a>
       <a href="#contact">Contacto</a>
       <span class="nav-lang" aria-label="Idioma">
         <a href="index.html">EN</a>
@@ -1119,7 +1016,7 @@
           Exalumno de la <strong>Apple Developer Academy</strong> y ganador del Swift Student Challenge 2026.
         </p>
         <div class="hero-location">Nápoles, Italia</div>
-        <a class="hero-award" href="https://apps.apple.com/it/app/pocketchop/id6770474050?l=en-GB" target="_blank" rel="noopener">PocketChop — Disponible en el App Store ↗</a>
+        <a class="hero-award" href="https://apps.apple.com/it/app/pocketchop/id6770474050?l=en-GB" target="_blank" rel="noopener">PocketChop — Disponible en el App Store</a>
       </div>
 
     </div>
@@ -1137,225 +1034,116 @@
     <div class="reveal">
       <p class="eyebrow">2001 → Hoy · Nápoles</p>
       <h2 class="section-h">Sobre mí.</h2>
-      <p class="section-sub">Ingeniería, diseño, sonido y código — siempre guiado por la curiosidad. Aquí está, <strong>en el orden en que realmente ocurrió</strong>.</p>
+      <p class="section-sub">Ingeniería, diseño, sonido y código — siempre guiado por la curiosidad.</p>
     </div>
 
     <div class="tl-stack reveal">
 
       <div class="tl-progress" role="tablist" aria-label="Etapas del recorrido">
-        <button type="button" class="tl-dot-btn is-active" data-index="0"  role="tab" aria-selected="true"  aria-label="1. Nápoles"></button>
-        <button type="button" class="tl-dot-btn"            data-index="1"  role="tab" aria-selected="false" aria-label="2. Diseño y Dibujo"></button>
-        <button type="button" class="tl-dot-btn cod"         data-index="2"  role="tab" aria-selected="false" aria-label="3. Primer Ordenador"></button>
-        <button type="button" class="tl-dot-btn snd"         data-index="3"  role="tab" aria-selected="false" aria-label="4. Primeros Beats — Producción Musical"></button>
-        <button type="button" class="tl-dot-btn mat"         data-index="4"  role="tab" aria-selected="false" aria-label="5. Liceo Scientifico"></button>
-        <button type="button" class="tl-dot-btn"            data-index="5"  role="tab" aria-selected="false" aria-label="6. Birmingham"></button>
-        <button type="button" class="tl-dot-btn mat"         data-index="6"  role="tab" aria-selected="false" aria-label="7. Ingeniería de Materiales — Grado"></button>
-        <button type="button" class="tl-dot-btn snd"         data-index="7"  role="tab" aria-selected="false" aria-label="8. Audio-Visual"></button>
-        <button type="button" class="tl-dot-btn snd"         data-index="8"  role="tab" aria-selected="false" aria-label="9. Vesuvius Soul Records"></button>
-        <button type="button" class="tl-dot-btn snd"         data-index="9"  role="tab" aria-selected="false" aria-label="10. Técnico de Sonido — EQF 4"></button>
-        <button type="button" class="tl-dot-btn mat"         data-index="10" role="tab" aria-selected="false" aria-label="11. Ingeniería de Materiales — Máster"></button>
-        <button type="button" class="tl-dot-btn cod"         data-index="11" role="tab" aria-selected="false" aria-label="12. Apple Developer Academy"></button>
-        <button type="button" class="tl-dot-btn pc"          data-index="12" role="tab" aria-selected="false" aria-label="13. Swift Student Challenge — Ganador"></button>
+        <button type="button" class="tl-dot-btn other is-active" data-index="0" role="tab" aria-selected="true" aria-label="1. Nápoles"></button>
+        <button type="button" class="tl-dot-btn other" data-index="1" role="tab" aria-selected="false" aria-label="2. Diseño y Dibujo"></button>
+        <button type="button" class="tl-dot-btn other" data-index="2" role="tab" aria-selected="false" aria-label="3. Primer Ordenador"></button>
+        <button type="button" class="tl-dot-btn other" data-index="3" role="tab" aria-selected="false" aria-label="4. Primeros Beats — Producción Musical"></button>
+        <button type="button" class="tl-dot-btn edu" data-index="4" role="tab" aria-selected="false" aria-label="5. Liceo Scientifico"></button>
+        <button type="button" class="tl-dot-btn edu" data-index="5" role="tab" aria-selected="false" aria-label="6. Birmingham"></button>
+        <button type="button" class="tl-dot-btn edu" data-index="6" role="tab" aria-selected="false" aria-label="7. Ingeniería de Materiales — Grado"></button>
+        <button type="button" class="tl-dot-btn other" data-index="7" role="tab" aria-selected="false" aria-label="8. Vesuvius Soul Records"></button>
+        <button type="button" class="tl-dot-btn edu" data-index="8" role="tab" aria-selected="false" aria-label="9. Técnico de Sonido — EQF 4"></button>
+        <button type="button" class="tl-dot-btn other" data-index="9" role="tab" aria-selected="false" aria-label="10. Audio-Visual"></button>
+        <button type="button" class="tl-dot-btn edu" data-index="10" role="tab" aria-selected="false" aria-label="11. Ingeniería de Materiales — Máster"></button>
+        <button type="button" class="tl-dot-btn edu" data-index="11" role="tab" aria-selected="false" aria-label="12. Apple Developer Academy"></button>
+        <button type="button" class="tl-dot-btn award" data-index="12" role="tab" aria-selected="false" aria-label="13. Swift Student Challenge — Ganador"></button>
       </div>
 
       <div class="tl-deck" tabindex="0" role="group" aria-label="Cronología personal, haz clic en la tarjeta para avanzar" aria-live="polite">
-
-        <!-- 2001 · Napoli -->
-        <article class="tl-card-stacked tl-card-stacked--minor is-current" data-index="0">
+        <article class="tl-card-stacked other is-current" data-index="0">
           <div class="tl-when">Mayo 2001</div>
           <h3 class="tl-title">Nápoles</h3>
-          <p class="tl-text">Nacido en Nápoles — una ciudad donde el ruido, la belleza y la improvisación forman parte del programa.</p>
+          <p class="tl-text">Nací en Nápoles.</p>
         </article>
 
-        <!-- Childhood · drawing -->
-        <article class="tl-card-stacked" data-index="1">
+        <article class="tl-card-stacked other" data-index="1">
           <div class="tl-when">Los primeros años</div>
           <h3 class="tl-title">Diseño y Dibujo</h3>
-          <p class="tl-text">Empecé a dibujar de niño. Con el tiempo se volvió un hábito — bosquejo constantemente, y algunos bocetos se convierten en algo más. Todavía es ahí donde empieza cada uno de mis proyectos.</p>
-          <div class="tl-tags">
-            <span class="tl-tag">Pensamiento visual</span>
-            <span class="tl-tag">Sensibilidad UI</span>
-            <span class="tl-tag">Diseño gráfico</span>
-          </div>
+          <p class="tl-text">Dibujo desde niño. Cada proyecto sigue empezando en papel.</p>
         </article>
 
-        <!-- Childhood · first computer -->
-        <article class="tl-card-stacked" data-index="2">
+        <article class="tl-card-stacked other" data-index="2">
           <div class="tl-when">La primera máquina</div>
           <h3 class="tl-title">Primer Ordenador</h3>
-          <p class="tl-text">Un regalo de mi padre: un portátil eMachines. Trasteé mucho con él — tuve que romperlo varias veces antes de entender cómo <em>no</em> romperlo. Ese ciclo de romper y arreglar nunca se detuvo del todo.</p>
-          <div class="tl-tags">
-            <span class="tl-tag">Autodidacta</span>
-            <span class="tl-tag">Curiosidad</span>
-            <span class="tl-tag">Exploración tech</span>
-          </div>
+          <p class="tl-text">Un regalo de mi padre. Lo rompí varias veces antes de aprender a no romperlo.</p>
         </article>
 
-        <!-- 2014 · music production begins -->
-        <article class="tl-card-stacked" data-index="3">
+        <article class="tl-card-stacked other" data-index="3">
           <div class="tl-when">2014 — Hoy</div>
           <h3 class="tl-title">Primeros Beats — Producción Musical</h3>
-          <p class="tl-text">A los 14 años abrí una DAW por primera vez y nunca la cerré. Productor autodidacta: composición, sound design, mezcla, masterización — <strong>una década de entrenamiento auditivo</strong>, publicado como <strong>Hart</strong>.</p>
-          <div class="tl-tags">
-            <span class="tl-tag">Ableton Live</span>
-            <span class="tl-tag">Logic Pro</span>
-            <span class="tl-tag">FL Studio</span>
-            <span class="tl-tag">Pro Tools</span>
-          </div>
+          <p class="tl-text">A los 14 abrí un DAW y nunca lo cerré. Publico como Hart.</p>
         </article>
 
-        <!-- 2014–2019 · liceo -->
-        <article class="tl-card-stacked" data-index="4">
+        <article class="tl-card-stacked edu" data-index="4">
           <div class="tl-when">2014 — 2019</div>
           <h3 class="tl-title">Liceo Scientifico</h3>
-          <p class="tl-text">Cinco años de matemáticas, física, latín y angustia existencial en el Liceo Tito Lucrezio Caro, Nápoles. Donde el método científico se volvió un reflejo.</p>
-          <div class="tl-tags">
-            <span class="tl-tag">Matemáticas</span>
-            <span class="tl-tag">Método científico</span>
-          </div>
-          <div class="tl-badges">
-            <span class="life-cert-badge" data-tooltip="1.er puesto — Giochi d'Autunno, Matemáticas (2015)">🏅</span>
-            <span class="life-cert-badge" data-tooltip="99/100 — casi...">📋</span>
-          </div>
+          <p class="tl-text">Matemáticas y física en el Liceo Tito Lucrezio Caro, Nápoles.</p>
         </article>
 
-        <!-- 2018 · Birmingham -->
-        <article class="tl-card-stacked" data-index="5">
+        <article class="tl-card-stacked edu" data-index="5">
           <div class="tl-when">Verano 2018</div>
           <h3 class="tl-title">Birmingham</h3>
-          <p class="tl-text">Gané un programa de inglés de dos semanas financiado por la UE en el Bournville College, Birmingham — justo antes de que el Brexit cambiara las reglas. Volví con un inglés más sólido y el gusto de trabajar entre culturas; certificado <strong>Cambridge C1</strong> al año siguiente.</p>
-          <div class="tl-tags">
-            <span class="tl-tag">Inglés</span>
-            <span class="tl-tag">Intercambio cultural</span>
-          </div>
-          <div class="tl-badges">
-            <span class="life-cert-badge" data-tooltip="Certificación Cambridge C1 de inglés (2019)">🎖️</span>
-          </div>
+          <p class="tl-text">Programa de inglés financiado por la UE en Bournville College. Cambridge C1 al año siguiente.</p>
         </article>
 
-        <!-- 2019–2024 · BSc -->
-        <article class="tl-card-stacked" data-index="6">
+        <article class="tl-card-stacked edu" data-index="6">
           <div class="tl-when">2019 — 2024</div>
           <h3 class="tl-title">Ingeniería de Materiales — Grado</h3>
-          <p class="tl-text">Grado en Ciencia e Ingeniería de Materiales por la Federico II (101/110). Años de trabajo de laboratorio — reología, espectroscopía, espumado químico de poliuretanos. Tesis sobre <strong>materiales porosos absorbentes de sonido</strong>: la primera vez que mis dos mundos se encontraron oficialmente.</p>
-          <div class="tl-tags">
-            <span class="tl-tag">Pensamiento analítico</span>
-            <span class="tl-tag">Resolución de problemas</span>
-            <span class="tl-tag">Trabajo de laboratorio</span>
-          </div>
-          <div class="tl-badges">
-            <span class="life-cert-badge" data-tooltip="Laurea triennale in Scienza e Ingegneria dei Materiali, L-9 — 101/110">🎓</span>
-          </div>
+          <p class="tl-text">Federico II. Tesis sobre materiales porosos fonoabsorbentes.</p>
         </article>
 
-        <!-- along the way · audio-visual -->
-        <article class="tl-card-stacked" data-index="7">
-          <div class="tl-when">En el camino</div>
-          <h3 class="tl-title">Audio-Visual</h3>
-          <p class="tl-text">El sonido se expandió a sistemas visuales en tiempo real con <strong>TouchDesigner</strong>. Cuando el audio se vuelve geometría: la actuación como un bucle de retroalimentación en vivo entre la señal de audio y las imágenes generadas.</p>
-          <div class="tl-tags">
-            <span class="tl-tag">TouchDesigner</span>
-            <span class="tl-tag">Visuales generativos</span>
-          </div>
-        </article>
-
-        <!-- 2023 · record shop -->
-        <article class="tl-card-stacked tl-card-stacked--minor" data-index="8">
+        <article class="tl-card-stacked other" data-index="7">
           <div class="tl-when">Nov — Dic 2023</div>
           <h3 class="tl-title">Vesuvius Soul Records</h3>
-          <p class="tl-text">Camarero en una tienda de discos de Nápoles — sirviendo copas entre cajas de vinilos. No fue un movimiento de carrera; valió totalmente la pena.</p>
+          <p class="tl-text">Detrás de la barra de una tienda de discos en Nápoles.</p>
         </article>
 
-        <!-- 2024–2025 · sound technician -->
-        <article class="tl-card-stacked" data-index="9">
+        <article class="tl-card-stacked edu" data-index="8">
           <div class="tl-when">2024 — 2025</div>
           <h3 class="tl-title">Técnico de Sonido — EQF 4</h3>
-          <p class="tl-text">Formalicé una década de formación autodidacta en audio con una cualificación de la Regione Campania: sound design, routing de señal en sistemas de audio y AV en directo, mezcla en vivo, grabación en estudio. Prácticas en el <strong>Teatro TAN</strong>, Nápoles — trabajo práctico de audio en vivo y AV de escenario.</p>
-          <div class="tl-tags">
-            <span class="tl-tag">Mezcla en vivo</span>
-            <span class="tl-tag">Routing de señal</span>
-            <span class="tl-tag">Grabación en estudio</span>
-          </div>
-          <div class="tl-badges">
-            <span class="life-cert-badge" data-tooltip="Cualificación EQF 4">📜</span>
-          </div>
+          <p class="tl-text">Cualificación de la Regione Campania: mezcla, diseño de sonido, iluminación y espectáculos en vivo. Prácticas en el Teatro TAN, Nápoles.</p>
         </article>
 
-        <!-- 2024 · MSc -->
-        <article class="tl-card-stacked" data-index="10">
+        <article class="tl-card-stacked other" data-index="9">
+          <div class="tl-when">En el camino</div>
+          <h3 class="tl-title">Audio-Visual</h3>
+          <p class="tl-text">Visuales en tiempo real guiados por el sonido, en TouchDesigner.</p>
+        </article>
+
+        <article class="tl-card-stacked edu" data-index="10">
           <div class="tl-when">Oct 2024 — Hoy</div>
           <h3 class="tl-title">Ingeniería de Materiales — Máster</h3>
-          <p class="tl-text">Ahora en el máster en la Federico II, con un enfoque personal en la intersección entre <strong>materiales y sonido</strong> — la acústica como problema de ingeniería.</p>
-          <div class="tl-tags">
-            <span class="tl-tag">Acústica</span>
-            <span class="tl-tag">Ciencia de materiales</span>
-          </div>
+          <p class="tl-text">Federico II, con foco en materiales y sonido.</p>
         </article>
 
-        <!-- 2025–2026 · Academy -->
-        <article class="tl-card-stacked" data-index="11">
+        <article class="tl-card-stacked edu" data-index="11">
           <div class="tl-when">Oct 2025 — Jun 2026</div>
           <h3 class="tl-title">Apple Developer Academy</h3>
-          <p class="tl-text">Programa a tiempo completo en la Federico II centrado en desarrollo de apps, diseño e innovación. Construí <strong><a href="#projects">7 apps</a></strong> en proyectos de equipo e individuales — varias con IA en el dispositivo (FoundationModels, Vision), publicadas en el App Store y TestFlight.</p>
-          <div class="tl-tags">
-            <span class="tl-tag">Swift / SwiftUI</span>
-            <span class="tl-tag">IA en el dispositivo</span>
-            <span class="tl-tag">Trabajo en equipo</span>
-          </div>
+          <p class="tl-text"><a href="#projects">7 apps</a> creadas, varias con IA en el dispositivo.</p>
         </article>
 
-        <!-- 2026 · SSC / PocketChop -->
-        <article class="tl-card-stacked" data-index="12">
+        <article class="tl-card-stacked award" data-index="12">
           <div class="tl-when">2026</div>
           <h3 class="tl-title">Swift Student Challenge — Ganador</h3>
-          <p class="tl-text">Todo convergió en <strong><a href="#pocketchop">PocketChop</a></strong> — un sample slicer y step sequencer para iPad, creado íntegramente en Swift Playgrounds. La mano que dibuja, el oído del productor, el método del ingeniero, todo en una sola app. Apple la eligió como <strong>ganadora del Swift Student Challenge 2026</strong>.</p>
-          <div class="tl-tags">
-            <span class="tl-tag">WWDC 2026</span>
-            <span class="tl-tag">AudioKit</span>
-            <span class="tl-tag">Swift Playgrounds</span>
-          </div>
+          <p class="tl-text"><a href="#pocketchop">PocketChop</a>, sample slicer para iPad, entre los ganadores.</p>
         </article>
-
       </div>
 
       <div class="tl-controls">
         <button type="button" class="tl-nav-btn tl-nav-prev" aria-label="Anterior" disabled>‹</button>
         <span class="tl-counter">1 / 13</span>
         <button type="button" class="tl-nav-btn tl-nav-next" aria-label="Siguiente">›</button>
-        <span class="tl-hint">Haz clic en la tarjeta para continuar</span>
+        <span class="tl-legend" aria-hidden="true"><span class="edu">Formación</span><span class="other">Otros</span></span>
       </div>
 
     </div>
 
-    <!-- Where it all lands: the fields -->
-    <div class="reveal">
-      <h3 class="fields-head">Hoy — en qué se traduce todo</h3>
-      <p class="fields-sub">Cuatro campos, un solo método: entender el material, moldear la señal, lanzar la herramienta.</p>
-    </div>
-    <div class="fields-grid reveal">
-
-      <div class="field-card mat">
-        <h4 class="field-title">Ingeniería de Materiales</h4>
-        <p class="field-list">Caracterización de materiales · Reología · Espectroscopía · Espumado químico · Ensayos mecánicos · Normas ASTM · COMSOL · MATLAB · AutoCAD</p>
-      </div>
-
-      <div class="field-card snd">
-        <h4 class="field-title">Sonido y Música</h4>
-        <p class="field-list">Ableton Live · Logic Pro · FL Studio · Pro Tools · Sound design · Mezcla y masterización · Mezcla en vivo · Grabación en estudio</p>
-      </div>
-
-      <div class="field-card cod">
-        <h4 class="field-title">Código e iOS</h4>
-        <p class="field-list">Swift / SwiftUI · UIKit · AVFoundation · AudioKit · Xcode · C++ · Git / GitHub · IA en el dispositivo (FoundationModels, Vision)</p>
-      </div>
-
-      <div class="field-card vis">
-        <h4 class="field-title">Diseño y Visual</h4>
-        <p class="field-list">TouchDesigner · Illustrator · Photoshop · After Effects · Premiere Pro · Blender · Figma · Artwork de portadas y merchandising</p>
-      </div>
-
-    </div>
-    <p class="langs-note reveal"><b>Idiomas:</b> Italiano — nativo · Inglés — C1, Cambridge Advanced · Español — básico</p>
 
   </section>
 
@@ -1379,7 +1167,7 @@
 
       <div class="pc-body">
 
-        <span class="featured-badge">★ Swift Student Challenge 2026 — Ganador</span>
+        <span class="featured-badge">Swift Student Challenge 2026 — Ganador</span>
 
         <div class="featured-layout">
 
@@ -1399,11 +1187,11 @@
               </div>
               <div class="featured-meta-item">
                 <span class="featured-meta-key">Premio</span>
-                <span class="featured-meta-val"><a href="https://developer.apple.com/swift-student-challenge/" target="_blank" rel="noopener">Swift Student Challenge — WWDC 2026 ↗</a></span>
+                <span class="featured-meta-val"><a href="https://developer.apple.com/swift-student-challenge/" target="_blank" rel="noopener">Swift Student Challenge — WWDC 2026</a></span>
               </div>
               <div class="featured-meta-item">
                 <span class="featured-meta-key">Stack</span>
-                <span class="featured-meta-val">SwiftUI · AVFoundation · UIKit · <a href="https://github.com/audiokit/audiokit" target="_blank" rel="noopener">AudioKit ↗</a></span>
+                <span class="featured-meta-val">SwiftUI · AVFoundation · UIKit · <a href="https://github.com/audiokit/audiokit" target="_blank" rel="noopener">AudioKit</a></span>
               </div>
             </div>
           </div>
@@ -1422,10 +1210,10 @@
             </div>
 
             <div class="pc-cta-row">
-              <a href="https://apps.apple.com/it/app/pocketchop/id6770474050?l=en-GB" target="_blank" rel="noopener" class="pc-btn pc-btn--primary">Descarga en el App Store ↗</a>
-              <a href="https://testflight.apple.com/join/cAkjF7JV" target="_blank" rel="noopener" class="pc-btn">Prueba en TestFlight ↗</a>
-              <a href="https://github.com/haartt/PocketChop-WWDC26" target="_blank" rel="noopener" class="pc-btn">Ver en GitHub ↗</a>
-              <a href="https://haartt.github.io/PocketChop/" target="_blank" rel="noopener" class="pc-btn">Privacidad y descripción ↗</a>
+              <a href="https://apps.apple.com/it/app/pocketchop/id6770474050?l=en-GB" target="_blank" rel="noopener" class="pc-btn pc-btn--primary">Descarga en el App Store</a>
+              <a href="https://testflight.apple.com/join/cAkjF7JV" target="_blank" rel="noopener" class="pc-btn">Prueba en TestFlight</a>
+              <a href="https://github.com/haartt/PocketChop-WWDC26" target="_blank" rel="noopener" class="pc-btn">Ver en GitHub</a>
+              <a href="https://haartt.github.io/PocketChop/" target="_blank" rel="noopener" class="pc-btn">Privacidad y descripción</a>
               <button class="pc-btn pc-btn--ghost" id="pc-share" type="button">Compartir esta app</button>
             </div>
 
@@ -1445,7 +1233,7 @@
     <div class="reveal">
       <p class="eyebrow">Apple Developer Academy 2025/2026</p>
       <h2 class="section-h">Siete apps en nueve meses.</h2>
-      <p class="section-sub">Proyectos de equipo e individuales creados en la Academy — varios con IA en el dispositivo, publicados en el App Store y TestFlight.</p>
+      <p class="section-sub">Creadas durante mi etapa en la Apple Developer Academy de Nápoles.</p>
     </div>
 
     <div class="apps-grid">
@@ -1473,7 +1261,7 @@
         <div class="app-bottom">
           <div class="app-desc">App de fortuna diaria basada en FoundationModels — totalmente local y sin conexión. Sin servidor, sin rastreo.</div>
           <div class="app-links">
-            <a href="https://github.com/haartt/Quotes" target="_blank" rel="noopener" class="app-link app-link--gh">GitHub ↗</a>
+            <a href="https://github.com/haartt/Quotes" target="_blank" rel="noopener" class="app-link app-link--gh">GitHub</a>
             <span class="app-link app-link--disabled">TestFlight</span>
           </div>
         </div>
@@ -1488,8 +1276,8 @@
         <div class="app-bottom">
           <div class="app-desc">Apunta la cámara a una foto — Vision + FoundationModels generan opciones narrativas ramificadas en el dispositivo. Los recuerdos se vuelven relato.</div>
           <div class="app-links">
-            <a href="https://github.com/haartt/Storease" target="_blank" rel="noopener" class="app-link app-link--gh">GitHub ↗</a>
-            <a href="https://testflight.apple.com/join/sT3aReAsE" target="_blank" rel="noopener" class="app-link app-link--tf">TestFlight ↗</a>
+            <a href="https://github.com/haartt/Storease" target="_blank" rel="noopener" class="app-link app-link--gh">GitHub</a>
+            <a href="https://testflight.apple.com/join/sT3aReAsE" target="_blank" rel="noopener" class="app-link app-link--tf">TestFlight</a>
           </div>
         </div>
       </div>
@@ -1502,7 +1290,7 @@
           <div class="app-desc">Experiencia de RA que superpone contexto histórico sobre tu entorno. Proyecto en pausa — escríbeme si quieres continuarlo.</div>
           <div class="app-links">
             <span class="app-link app-link--disabled">App Store</span>
-            <a href="https://testflight.apple.com/join/hErItAgE0" target="_blank" rel="noopener" class="app-link app-link--tf">TestFlight ↗</a>
+            <a href="https://testflight.apple.com/join/hErItAgE0" target="_blank" rel="noopener" class="app-link app-link--tf">TestFlight</a>
           </div>
         </div>
       </div>
@@ -1517,7 +1305,7 @@
           <div class="app-desc">Juego de decisiones ambientado en el punto de quiebre de la humanidad. Tres facciones, un jugador — tus decisiones definen el desenlace.</div>
           <div class="app-links">
             <span class="app-link app-link--disabled">App Store</span>
-            <a href="https://testflight.apple.com/join/2O89bRkPt" target="_blank" rel="noopener" class="app-link app-link--tf">TestFlight ↗</a>
+            <a href="https://testflight.apple.com/join/2O89bRkPt" target="_blank" rel="noopener" class="app-link app-link--tf">TestFlight</a>
           </div>
         </div>
       </div>
@@ -1529,7 +1317,7 @@
         <div class="app-bottom">
           <div class="app-desc">App para correr que modula los parámetros de reproducción de audio en tiempo real según tu movimiento. El movimiento se vuelve el instrumento.</div>
           <div class="app-links">
-            <a href="https://github.com/haartt/Zest" target="_blank" rel="noopener" class="app-link app-link--gh">GitHub ↗</a>
+            <a href="https://github.com/haartt/Zest" target="_blank" rel="noopener" class="app-link app-link--gh">GitHub</a>
             <span class="app-link app-link--disabled">TestFlight</span>
           </div>
         </div>
@@ -1544,9 +1332,9 @@
         <div class="app-bottom">
           <div class="app-desc">Compañero de museo para niños. Escanea cualquier obra, extrae su paleta y mezcla los colores primarios para desbloquear cada tono.</div>
           <div class="app-links">
-            <a href="https://github.com/fatima-shekarabi/Tinto-Project" target="_blank" rel="noopener" class="app-link app-link--gh">GitHub ↗</a>
-            <a href="https://apps.apple.com/in/app/tinto-your-museum-buddy/id6777824863" target="_blank" rel="noopener" class="app-link app-link--store">App Store ↗</a>
-            <a href="https://testflight.apple.com/join/9Qy3SEjM" target="_blank" rel="noopener" class="app-link app-link--tf">TestFlight ↗</a>
+            <a href="https://github.com/fatima-shekarabi/Tinto-Project" target="_blank" rel="noopener" class="app-link app-link--gh">GitHub</a>
+            <a href="https://apps.apple.com/in/app/tinto-your-museum-buddy/id6777824863" target="_blank" rel="noopener" class="app-link app-link--store">App Store</a>
+            <a href="https://testflight.apple.com/join/9Qy3SEjM" target="_blank" rel="noopener" class="app-link app-link--tf">TestFlight</a>
           </div>
         </div>
       </div>
@@ -1563,7 +1351,7 @@
     <div class="reveal">
       <p class="eyebrow">Hart · Producción y Artworks</p>
       <h2 class="section-h">Lanzamientos.</h2>
-      <p class="section-sub">Una década de producción, publicada como <strong>Hart</strong> — composición, sound design, mezcla y cada artwork de portada.</p>
+      <p class="section-sub">Parte de mi trabajo como productor, la punta del iceberg…</p>
     </div>
 
     <div class="hscroll-wrap">
@@ -1580,6 +1368,51 @@
         <div class="release-card reveal" role="listitem"><iframe loading="lazy" height="352" src="https://open.spotify.com/embed/album/2TCkRAkbMr6P2tdQ5WiOL4?utm_source=generator" title="Spine — Hart on Spotify" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe></div>
         <div class="release-card reveal" role="listitem"><iframe loading="lazy" height="352" src="https://open.spotify.com/embed/album/5q1g07oJqtevSBCXYmkf1B?utm_source=generator" title="Communicate (Instrumental Version) — Hart on Spotify" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe></div>
       </div>
+    </div>
+
+  </section>
+
+
+  <!-- ═══════════════════════════════════════
+       GITHUB — pinned repositories.
+  ═══════════════════════════════════════ -->
+  <section id="github" class="content-section">
+
+    <div class="reveal">
+      <p class="eyebrow">github.com/haartt</p>
+      <h2 class="section-h">En GitHub.</h2>
+      <p class="section-sub">En lo que estoy trabajando ahora.</p>
+    </div>
+
+    <div class="repo-grid">
+      <a class="repo-card reveal" href="https://github.com/haartt/Georadar-Report-Generator" target="_blank" rel="noopener">
+        <span class="repo-name"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.07 1.05A2.5 2.5 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.5 2.5 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.09a.25.25 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg>Georadar-Report-Generator</span>
+        <span class="repo-desc">De los datos de levantamiento GPR (IDS u-NEXT / Opera Duo) a un informe técnico PDF completo con planos a escala. Disponible bajo petición: gratis para investigación y educación, con licencia para uso comercial.</span>
+      </a>
+      <a class="repo-card reveal" href="https://github.com/haartt/PocketChop" target="_blank" rel="noopener">
+        <span class="repo-name"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.07 1.05A2.5 2.5 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.5 2.5 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.09a.25.25 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg>PocketChop</span>
+        <span class="repo-desc">Página de privacidad y soporte de PocketChop, ganador WWDC26.</span>
+        <span class="repo-lang"><i style="--lang:#E34C26"></i>HTML</span>
+      </a>
+      <a class="repo-card reveal" href="https://github.com/haartt/haartt.github.io" target="_blank" rel="noopener">
+        <span class="repo-name"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.07 1.05A2.5 2.5 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.5 2.5 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.09a.25.25 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg>haartt.github.io</span>
+        <span class="repo-desc">El código de este sitio.</span>
+        <span class="repo-lang"><i style="--lang:#E34C26"></i>HTML</span>
+      </a>
+      <a class="repo-card reveal" href="https://github.com/haartt/Tinto" target="_blank" rel="noopener">
+        <span class="repo-name"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.07 1.05A2.5 2.5 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.5 2.5 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.09a.25.25 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg>Tinto</span>
+        <span class="repo-desc">Tu amigo en el museo. Los niños escanean un cuadro, desbloquean sus colores con un juego de mezclas y pintan su propia obra maestra. iPhone y iPad.</span>
+      </a>
+      <a class="repo-card reveal" href="https://github.com/haartt/Razer-macOS-2" target="_blank" rel="noopener">
+        <span class="repo-name"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.07 1.05A2.5 2.5 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.5 2.5 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.09a.25.25 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg>Razer-macOS-2</span>
+        <span class="repo-desc">App nativa de macOS para ratones Razer: niveles de DPI, polling rate, iluminación RGB y reasignación de botones. Swift + SwiftUI, ajustes guardados en el ratón. Inspirada en razer-macos, datos de dispositivos de openrazer.</span>
+        <span class="repo-lang"><i style="--lang:#F05138"></i>Swift</span>
+      </a>
+      <a class="repo-card reveal" href="https://github.com/haartt/LaunchOSorter" target="_blank" rel="noopener">
+        <span class="repo-name"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.07 1.05A2.5 2.5 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.5 2.5 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.09a.25.25 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg>LaunchOSorter</span>
+        <span class="repo-desc">Ordena, agrupa y respalda tu layout de LaunchOS. App nativa de macOS, SwiftUI + SQLite.</span>
+        <span class="repo-lang"><i style="--lang:#F05138"></i>Swift</span>
+      </a>
     </div>
 
   </section>
@@ -1627,7 +1460,6 @@
   ═══════════════════════════════════════ -->
   <footer>
     <span class="footer-left">© Fabio Antonucci · Napoli · 2026</span>
-    <span class="footer-time" id="footer-time"></span>
   </footer>
 
 
@@ -1665,19 +1497,6 @@
     }
 
 
-    // ─── Live Napoli time in footer ───────────────────────────────────────
-    function tick() {
-      const el = document.getElementById('footer-time');
-      if (!el) return;
-      el.textContent = 'IT · ' + new Date().toLocaleTimeString('en-GB', {
-        timeZone: 'Europe/Rome',
-        hour:     '2-digit',
-        minute:   '2-digit',
-        hour12:   true,
-      });
-    }
-    tick();
-    setInterval(tick, 30000);
 
 
     // ─── Scroll reveal ────────────────────────────────────────────────────
@@ -1696,19 +1515,6 @@
     });
 
 
-    // ─── Badge tap-to-show tooltip (mobile) ──────────────────────────────
-    document.querySelectorAll('.life-cert-badge').forEach(badge => {
-      badge.addEventListener('click', e => {
-        const isActive = badge.classList.contains('active');
-        document.querySelectorAll('.life-cert-badge.active').forEach(b => b.classList.remove('active'));
-        if (!isActive) badge.classList.add('active');
-        e.stopPropagation();
-      });
-    });
-    document.addEventListener('click', () => {
-      document.querySelectorAll('.life-cert-badge.active').forEach(b => b.classList.remove('active'));
-    });
-
 
     // ─── About-me timeline: click-through card stack ─────────────────────
     (function () {
@@ -1721,7 +1527,6 @@
       const prevBtn = stackEl.querySelector('.tl-nav-prev');
       const nextBtn = stackEl.querySelector('.tl-nav-next');
       const counter = stackEl.querySelector('.tl-counter');
-      const hint    = stackEl.querySelector('.tl-hint');
       const total   = cards.length;
       let current   = 0;
 
@@ -1745,7 +1550,6 @@
         if (prevBtn) prevBtn.disabled = current === 0;
         if (nextBtn) nextBtn.disabled = current === total - 1;
         deck.classList.toggle('at-end', current === total - 1);
-        if (hint) hint.textContent = current === total - 1 ? 'Esa es la historia, por ahora.' : 'Haz clic en la tarjeta para continuar';
       }
 
       // Deck is sized once to the tallest card, not per-card — otherwise the
@@ -1761,7 +1565,7 @@
       }
 
       deck.addEventListener('click', e => {
-        if (e.target.closest('a, .life-cert-badge')) return;
+        if (e.target.closest('a')) return;
         if (current < total - 1) goTo(current + 1);
       });
 
@@ -1843,133 +1647,157 @@
   </script>
 
   <script>
+  // ─── Cover: pixel mosaic over the artwork ─────────────────────────────
+  // Each cell of the mosaic is a square that shrinks away under the pointer,
+  // revealing the sharp artwork beneath, then pops back in a ripple that
+  // spreads from the last pointer position. The render loop only runs while
+  // something is animating, so an idle cover costs nothing.
   (() => {
     const IMAGES = {
       light: 'Resources/artworkLight.png',
       dark:  'Resources/artworkDark.png'
     };
-    const CELL = 24;
-    const DISAPPEAR_MS = 350;
-    const REAPPEAR_STAGGER_MS = 500;
-    const IDLE_MS = 800;
-    const MAX_W = 1600;
+    const CELL      = 24;    // mosaic cell size, px
+    const RADIUS    = 2.6;   // brush radius, in cells
+    const OUT_MS    = 180;   // cell shrink duration
+    const IN_MS     = 320;   // cell pop-back duration
+    const IDLE_MS   = 650;   // pointer still this long → mosaic closes again
+    const RIPPLE_MS = 28;    // close-ripple delay per cell of distance
+    const INTRO_MS  = 9;     // intro wave delay per diagonal step
+    const MAX_W     = 1600;
 
     const section = document.getElementById('cover-gallery');
-    const canvas = document.getElementById('pixelCanvas');
+    const canvas  = document.getElementById('pixelCanvas');
     if (!section || !canvas) return;
     const ctx = canvas.getContext('2d');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    let cols, rows, W, H, small, smallCtx, img;
-    let state, phaseStart, alphaAtStart, alpha, touchTime, reappearAt;
-    let lastMoveTime = 0, running = false;
+    let img, small, W, H, cols, rows;
+    let p, from, to, start, dur;     // per-cell: coverage 0..1 and its tween
+    let intro = !reduced, raf = 0, idleTimer = 0, px = 0, py = 0;
 
-    const VISIBLE = 0, ERASING = 1, ERASED = 2, WAITING_REAPPEAR = 3;
+    // ease-out-back: a little overshoot makes cells "pop" in
+    const popIn  = t => { const c = 1.7; return 1 + (c + 1) * (t - 1) ** 3 + c * (t - 1) ** 2; };
+    const easeIn = t => t * t;
 
     function layout() {
-      const cssW = section.clientWidth;
-      const aspect = img.height / img.width;
-      const Wpx = Math.max(1, Math.ceil(cssW));
-      const rowsPx = Math.max(1, Math.ceil((Wpx * aspect) / CELL) + 1);
-      const Hpx = rowsPx * CELL;
-      canvas.width = Wpx;
-      canvas.height = Hpx;
-      W = canvas.width; H = canvas.height;
-      cols = Math.max(1, Math.ceil(W / CELL));
-      rows = rowsPx;
+      W = Math.max(1, Math.ceil(section.clientWidth));
+      H = Math.max(1, Math.round(W * img.height / img.width));
+      canvas.width = W; canvas.height = H;
+      cols = Math.ceil(W / CELL);
+      rows = Math.ceil(H / CELL);
       const n = cols * rows;
-      state = new Uint8Array(n);
-      phaseStart = new Float32Array(n);
-      alphaAtStart = new Float32Array(n).fill(1);
-      alpha = new Float32Array(n).fill(1);
-      touchTime = new Float32Array(n);
-      reappearAt = new Float32Array(n);
+      p = new Float32Array(n).fill(1);
+      from = new Float32Array(n).fill(1);
+      to = new Float32Array(n).fill(1);
+      start = new Float64Array(n);
+      dur = new Float32Array(n);
+      // one colour per cell; the image is mapped onto the fractional grid so
+      // the last (partial) row and column sample the real bottom/right edge
       small = document.createElement('canvas');
       small.width = cols; small.height = rows;
-      smallCtx = small.getContext('2d');
-      smallCtx.drawImage(img, 0, 0, cols, rows);
+      small.getContext('2d').drawImage(img, 0, 0, W / CELL, H / CELL);
     }
 
-    function loadImage(theme) {
+    function tween(i, target, delay, ms, now) {
+      if (to[i] === target) return;
+      from[i] = p[i]; to[i] = target; start[i] = now + delay; dur[i] = reduced ? 1 : ms;
+    }
+
+    function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+
+    function playIntro() {
+      const now = performance.now();
+      p.fill(0);
+      for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+        const i = y * cols + x;
+        from[i] = 0; to[i] = 1; start[i] = now + (x + y) * INTRO_MS; dur[i] = IN_MS;
+      }
+      kick();
+    }
+
+    function erase(cx, cy) {
+      const now = performance.now(), r = Math.ceil(RADIUS);
+      for (let y = Math.max(0, (cy | 0) - r); y <= Math.min(rows - 1, (cy | 0) + r); y++)
+        for (let x = Math.max(0, (cx | 0) - r); x <= Math.min(cols - 1, (cx | 0) + r); x++) {
+          const d = Math.hypot(x + 0.5 - cx, y + 0.5 - cy);
+          if (d <= RADIUS) tween(y * cols + x, 0, d * 15, OUT_MS, now); // centre first
+        }
+      kick();
+    }
+
+    function close() {
+      const now = performance.now();
+      for (let i = 0; i < p.length; i++) {
+        if (to[i] !== 0) continue;
+        const d = Math.hypot((i % cols) + 0.5 - px, ((i / cols) | 0) + 0.5 - py);
+        tween(i, 1, d * RIPPLE_MS, IN_MS, now);
+      }
+      kick();
+    }
+
+    function frame(now) {
+      raf = 0;
+      let busy = false;
+      for (let i = 0; i < p.length; i++) {
+        if (p[i] === to[i]) continue;
+        const t = (now - start[i]) / dur[i];
+        if (t <= 0) { busy = true; continue; }
+        if (t >= 1) { p[i] = to[i]; continue; }
+        const e = to[i] > from[i] ? popIn(t) : easeIn(t);
+        p[i] = from[i] + (to[i] - from[i]) * e;
+        busy = true;
+      }
+
+      if (intro) ctx.clearRect(0, 0, W, H);
+      else { ctx.imageSmoothingEnabled = true; ctx.drawImage(img, 0, 0, W, H); }
+
+      ctx.imageSmoothingEnabled = false;
+      for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+        const v = p[y * cols + x];
+        if (v <= 0.01) continue;
+        if (Math.abs(v - 1) < 0.001) { ctx.drawImage(small, x, y, 1, 1, x * CELL, y * CELL, CELL, CELL); continue; }
+        const s = CELL * v, o = (CELL - s) / 2;   // shrink around the cell centre
+        ctx.drawImage(small, x, y, 1, 1, x * CELL + o, y * CELL + o, s, s);
+      }
+
+      if (busy) raf = requestAnimationFrame(frame);
+      else if (intro) { intro = false; kick(); }   // one last frame with the sharp layer
+    }
+
+    function loadImage(theme, withIntro) {
       return fetch(IMAGES[theme])
         .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.blob(); })
         .then(blob => createImageBitmap(blob, { resizeWidth: MAX_W, resizeQuality: 'medium' }))
         .then(bitmap => {
           img = bitmap;
           layout();
-          if (!running) { running = true; requestAnimationFrame(frame); }
+          if (withIntro && intro) playIntro(); else { intro = false; kick(); }
         })
         .catch(e => console.error('Image load failed:', e));
     }
 
     window.setPixelTheme = theme => {
-      if (theme === 'light' || theme === 'dark') loadImage(theme);
+      if (theme === 'light' || theme === 'dark') loadImage(theme, false);
     };
-    loadImage(document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
-    addEventListener('resize', () => { if (img) layout(); });
+    loadImage(document.documentElement.dataset.theme === 'light' ? 'light' : 'dark', true);
 
-    function eraseAt(px, py) {
-      if (!cols) return;
-      const cx = px / CELL | 0, cy = py / CELL | 0, now = performance.now();
-      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
-        const x = cx + dx, y = cy + dy;
-        if (x < 0 || y < 0 || x >= cols || y >= rows) continue;
-        const i = y * cols + x;
-        if (state[i] === ERASING || state[i] === ERASED) continue;
-        state[i] = ERASING;
-        phaseStart[i] = now;
-        alphaAtStart[i] = alpha[i];
-        touchTime[i] = now;
-      }
-    }
-
-    function triggerReappear() {
-      const now = performance.now();
-      let minT = Infinity, maxT = -Infinity;
-      for (let i = 0; i < state.length; i++) {
-        if (state[i] === ERASING || state[i] === ERASED) {
-          minT = Math.min(minT, touchTime[i]);
-          maxT = Math.max(maxT, touchTime[i]);
-        }
-      }
-      const span = Math.max(1, maxT - minT);
-      for (let i = 0; i < state.length; i++) {
-        if (state[i] === ERASING || state[i] === ERASED) {
-          state[i] = WAITING_REAPPEAR;
-          reappearAt[i] = now + ((touchTime[i] - minT) / span) * REAPPEAR_STAGGER_MS;
-        }
-      }
-    }
+    let resizeTimer = 0;
+    addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => { if (img) { layout(); kick(); } }, 120);
+    });
 
     canvas.addEventListener('pointermove', e => {
+      if (!img || intro) return;
       const rect = canvas.getBoundingClientRect();
-      eraseAt((e.clientX - rect.left) * canvas.width / rect.width, (e.clientY - rect.top) * canvas.height / rect.height);
-      lastMoveTime = performance.now();
+      px = (e.clientX - rect.left) / rect.width  * W / CELL;
+      py = (e.clientY - rect.top)  / rect.height * H / CELL;
+      erase(px, py);
+      clearTimeout(idleTimer);
+      idleTimer = setTimeout(close, IDLE_MS);
     });
-    canvas.addEventListener('click', triggerReappear);
-
-    function frame(now) {
-      if (now - lastMoveTime > IDLE_MS) triggerReappear();
-      for (let i = 0; i < state.length; i++) {
-        if (state[i] === ERASING) {
-          const t = (now - phaseStart[i]) / DISAPPEAR_MS;
-          if (t >= 1) { alpha[i] = 0; state[i] = ERASED; }
-          else alpha[i] = alphaAtStart[i] * (1 - t);
-        } else if (state[i] === WAITING_REAPPEAR && now >= reappearAt[i]) {
-          alpha[i] = 1; state[i] = VISIBLE;
-        }
-      }
-      ctx.imageSmoothingEnabled = true;
-      ctx.drawImage(img, 0, 0, W, H);
-      ctx.imageSmoothingEnabled = false;
-      for (let y = 0; y < rows - 1; y++) for (let x = 0; x < cols; x++) {
-        const i = y * cols + x;
-        if (alpha[i] <= 0) continue;
-        ctx.globalAlpha = alpha[i];
-        ctx.drawImage(small, x, y, 1, 1, x * CELL, y * CELL, CELL, CELL);
-      }
-      ctx.globalAlpha = 1;
-      requestAnimationFrame(frame);
-    }
+    canvas.addEventListener('pointerleave', () => { clearTimeout(idleTimer); idleTimer = setTimeout(close, 200); });
   })();
   </script>
 
