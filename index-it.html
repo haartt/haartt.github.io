@@ -5,1004 +5,40 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
   <title>haartt.github.io</title>
 
-  <!-- SEO -->
-  <meta name="description" content="Fabio Antonucci — studente magistrale in Ingegneria dei Materiali alla Federico II, produttore di musica elettronica (Hart), ex studente dell'Apple Developer Academy e vincitore della Swift Student Challenge 2026. Napoli, Italia."/>
+  <meta name="description" content="Fabio Antonucci — studente magistrale in Ingegneria dei Materiali alla Federico II, produttore di musica elettronica (Hart), ex studente dell'Apple Developer Academy e vincitore della Swift Student Challenge 2026."/>
   <meta name="author" content="Fabio Antonucci"/>
   <link rel="canonical" href="https://fabioantonucci.com/"/>
 
-  <!-- Theme colour follows light/dark -->
   <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)"/>
   <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)"/>
 
-  <!-- Favicon / touch icon -->
-  <link rel="icon" href="Resources/hartTee_dark.png"/>
-  <link rel="apple-touch-icon" href="Resources/hartTee_dark.png"/>
+  <link rel="icon" type="image/png" href="Resources/logo_dark.png"/>
+  <link rel="apple-touch-icon" href="Resources/apple-touch-icon.png"/>
 
-  <!-- Open Graph / Twitter -->
   <meta property="og:type" content="website"/>
   <meta property="og:title" content="Fabio Antonucci — Ingegnere · Produttore · Sviluppatore iOS"/>
-  <meta property="og:description" content="Ingegneria dei Materiali, musica elettronica (Hart) e sviluppo iOS. Vincitore della Swift Student Challenge 2026. Napoli, Italia."/>
-  <meta property="og:image" content="Resources/artworkDark.png"/>
+  <meta property="og:description" content="Ingegneria dei Materiali, musica elettronica (Hart) e sviluppo iOS. Vincitore della Swift Student Challenge 2026."/>
+  <meta property="og:image" content="https://fabioantonucci.com/Resources/og.jpg"/>
   <meta name="twitter:card" content="summary_large_image"/>
 
-  <!-- Fonts: SF Pro on Apple devices via -apple-system; Inter as the
-       closest cross-platform fallback. SF Mono / ui-monospace for labels. -->
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <!-- Before first paint: saved theme, else the system setting (no flash).
+       Page always opens at the top. -->
+  <script>
+    document.documentElement.dataset.theme = localStorage.getItem('fa-theme') ||
+      (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+    history.scrollRestoration = 'manual'; window.scrollTo(0, 0);
+  </script>
 
-  <!-- Disable browser scroll restoration as early as possible so page always opens at top -->
-  <script>history.scrollRestoration = 'manual'; window.scrollTo(0, 0);</script>
-
-  <style>
-
-    /* ─────────────────────────────────────────
-       RESET
-    ───────────────────────────────────────── */
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    /* ─────────────────────────────────────────
-       DESIGN TOKENS — DARK MODE (default)
-       macOS Sequoia inspired: hairline rules,
-       moderate radii, layered surfaces.
-         --bg        page background
-         --surface   card / window background
-         --text      primary text
-         --muted     secondary text
-         --accent    system blue
-         --mat/--snd/--cod  domain colours
-         --pc        PocketChop orange
-         --rule      hairline dividers
-         --radius    window corner radius
-    ───────────────────────────────────────── */
-    :root, [data-theme="dark"] {
-      --bg:            #000;
-      --surface:       #141416;
-      --surface-2:     #1d1d1f;
-      --text:          #f5f5f7;
-      --muted:         #98989d;
-      --accent:        #0A84FF;
-      --mat:           #6FA89A;
-      --snd:           #C99F6E;
-      --cod:           #9C9CCB;
-      --pc:            #F07C2A;
-      --edu:           #0A84FF;
-      --other:         #98989d;
-      --rule:          rgba(255,255,255,0.11);
-      --hover-surface: rgba(255,255,255,0.05);
-      --shadow-card:   0 0 0 0.5px rgba(255,255,255,0.06), 0 8px 28px rgba(0,0,0,0.55);
-      --shadow-window: 0 0 0 0.5px rgba(255,255,255,0.08), 0 24px 60px rgba(0,0,0,0.65);
-      --radius:        10px;
-      --ff-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      --ff-body:    -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      --ff-mono:    ui-monospace, "SF Mono", "SFMono-Regular", Menlo, Consolas, monospace;
-    }
-
-    /* ─────────────────────────────────────────
-       DESIGN TOKENS — LIGHT MODE OVERRIDES
-       Apple light grey canvas, white cards.
-    ───────────────────────────────────────── */
-    [data-theme="light"] {
-      --bg:            #f5f5f7;
-      --surface:       #ffffff;
-      --surface-2:     #fbfbfd;
-      --text:          #1d1d1f;
-      --muted:         #6e6e73;
-      --accent:        #0071e3;
-      --mat:           #2e6e62;
-      --snd:           #8c6530;
-      --cod:           #4a4a9a;
-      --pc:            #C55F10;
-      --edu:           #007AFF;
-      --other:         #8e8e93;
-      --rule:          rgba(0,0,0,0.10);
-      --hover-surface: rgba(0,0,0,0.03);
-      --shadow-card:   0 0 0 0.5px rgba(0,0,0,0.04), 0 2px 6px rgba(0,0,0,0.05), 0 12px 28px rgba(0,0,0,0.07);
-      --shadow-window: 0 0 0 0.5px rgba(0,0,0,0.06), 0 24px 60px rgba(0,0,0,0.16);
-    }
-
-    /* ─────────────────────────────────────────
-       BASE
-    ───────────────────────────────────────── */
-    html { scroll-behavior: smooth; }
-    body {
-      background:  var(--bg);
-      color:       var(--text);
-      font-family: var(--ff-body);
-      -webkit-font-smoothing: antialiased;
-      overflow-x:  clip;
-    }
-
-    /* ─────────────────────────────────────────
-       NAVBAR — frosted toolbar, hairline bottom
-    ───────────────────────────────────────── */
-    #navbar {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      padding: calc(0.6rem + env(safe-area-inset-top)) max(1.5rem, env(safe-area-inset-right)) 0.6rem max(1.5rem, env(safe-area-inset-left));
-      backdrop-filter: blur(28px) saturate(180%) brightness(0.75);
-      -webkit-backdrop-filter: blur(28px) saturate(180%) brightness(0.75);
-      background: rgba(0,0,0,0.32);
-      border-bottom: 0.5px solid rgba(255,255,255,0.10);
-    }
-    [data-theme="light"] #navbar {
-      backdrop-filter: blur(28px) saturate(180%) brightness(1.06);
-      -webkit-backdrop-filter: blur(28px) saturate(180%) brightness(1.06);
-      background: rgba(245,245,247,0.62);
-      border-bottom: 0.5px solid rgba(0,0,0,0.10);
-    }
-
-    .nav-brand {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      transition: opacity 0.35s ease, transform 0.35s ease;
-    }
-    .nav-logo {
-      height: 26px;
-      width: 26px;
-      display: block;
-      object-fit: contain;
-    }
-    .nav-logo--dark  { display: block; }
-    .nav-logo--light { display: none;  }
-    [data-theme="light"] .nav-logo--dark  { display: none;  }
-    [data-theme="light"] .nav-logo--light { display: block; }
-
-    .nav-wordmark {
-      font-family:    var(--ff-display);
-      font-weight:    700;
-      font-size:      0.95rem;
-      letter-spacing: 0.06em;
-      color:          var(--text);
-    }
-
-    /* "Fabio Antonucci" — hidden until the cover scrolls away */
-    .nav-title {
-      font-family:    var(--ff-display);
-      font-weight:    600;
-      font-size:      0.95rem;
-      letter-spacing: -0.01em;
-      color:          var(--text);
-      opacity:        0;
-      transform:      translateY(7px);
-      transition:     opacity 0.35s ease, transform 0.35s ease;
-      pointer-events: none;
-      white-space:    nowrap;
-    }
-
-    .nav-links {
-      display:     flex;
-      gap:         1.35rem;
-      align-items: center;
-      margin-left: auto;
-    }
-    .nav-links a {
-      font-family:    var(--ff-body);
-      font-weight:    500;
-      font-size:      0.78rem;
-      letter-spacing: 0;
-      color:          var(--muted);
-      text-decoration: none;
-      transition:     color 0.15s;
-    }
-    .nav-links a:hover { color: var(--text); }
-
-    /* Scrollspy — underline marker under the nav link of the section in view */
-    .nav-links a { position: relative; }
-    .nav-links a::before {
-      content:          "";
-      position:         absolute;
-      left:             0;
-      right:            0;
-      bottom:           -5px;
-      height:           1.5px;
-      border-radius:    1px;
-      background:       var(--text);
-      transform:        scaleX(0);
-      transform-origin: center;
-      transition:       transform 0.25s ease;
-    }
-    .nav-links a.is-active { color: var(--text); }
-    .nav-links a.is-active::before { transform: scaleX(1); }
-
-
-
-    .nav-lang { display: flex; gap: 0.55rem; align-items: center; }
-    .nav-lang a {
-      font-family:    var(--ff-body);
-      font-weight:    500;
-      font-size:      0.72rem;
-      color:          var(--muted);
-      text-decoration: none;
-      transition:     color 0.15s;
-    }
-    .nav-lang a:hover  { color: var(--text); }
-    .nav-lang a.active { color: var(--text); border-bottom: 1.5px solid var(--accent); }
-
-    #navbar.hero-pinned .nav-brand {
-      opacity:        0;
-      transform:      translateX(-10px);
-      pointer-events: none;
-    }
-    #navbar.hero-pinned .nav-title {
-      opacity:        1;
-      transform:      translateY(0);
-      pointer-events: auto;
-    }
-
-       /* ─────────────────────────────────────────
-       COVER IMAGE
-    ───────────────────────────────────────── */
-    #cover-gallery { width: 100%; line-height: 0; }
-    #pixelCanvas {
-      display: block;
-      width:   100%;
-      height:  auto;
-      cursor:  default;
-    }
-
-    /* ─────────────────────────────────────────
-       PAGE SHELL — everything sits in a centred
-       column like a macOS content view.
-    ───────────────────────────────────────── */
-    .shell {
-      max-width: 1120px;
-      margin:    0 auto;
-      padding:   0 2rem;
-    }
-
-    /* ─────────────────────────────────────────
-       HERO
-    ───────────────────────────────────────── */
-    #hero { padding: 4.5rem 0 4rem; }
-    .hero-content {
-      display:  grid;
-      grid-template-columns: 1.1fr 1fr;
-      gap:      3rem;
-      align-items: end;
-    }
-    .hero-title {
-      font-family:    var(--ff-display);
-      font-weight:    800;
-      font-size:      clamp(2.8rem, 7vw, 5.2rem);
-      line-height:    1.02;
-      letter-spacing: -0.025em;
-    }
-    .hero-domains {
-      display:    flex;
-      gap:        0.45rem;
-      margin-top: 1.4rem;
-      flex-wrap:  wrap;
-    }
-
-    .hero-desc {
-      font-size:   clamp(0.95rem, 1.3vw, 1.08rem);
-      line-height: 1.7;
-      color:       var(--muted);
-      max-width:   34rem;
-      margin-bottom: 1.4rem;
-    }
-    .hero-desc strong { color: var(--text); font-weight: 600; }
-
-    .hero-location {
-      font-family:    var(--ff-body);
-      font-weight:    500;
-      font-size:      0.78rem;
-      color:          var(--muted);
-      display:        flex;
-      align-items:    center;
-      gap:            0.5rem;
-      margin-bottom:  1.2rem;
-    }
-    .hero-location::before {
-      content:   "●";
-      color:     var(--mat);
-      font-size: 0.55rem;
-    }
-
-
-    /* ─────────────────────────────────────────
-       SECTION SHARED STYLES
-    ───────────────────────────────────────── */
-    section.content-section { padding: 4.5rem 0; border-top: 0.5px solid var(--rule); }
-
-    .eyebrow {
-      font-family:    var(--ff-mono);
-      font-size:      0.72rem;
-      font-weight:    500;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color:          var(--muted);
-      margin-bottom:  1rem;
-    }
-    .section-h {
-      font-family:    var(--ff-display);
-      font-weight:    700;
-      font-size:      clamp(1.9rem, 4.2vw, 3rem);
-      letter-spacing: -0.02em;
-      line-height:    1.08;
-      margin-bottom:  1rem;
-    }
-    .section-sub {
-      font-size:   0.98rem;
-      line-height: 1.7;
-      color:       var(--muted);
-      max-width:   40rem;
-      margin-bottom: 3rem;
-    }
-    .section-sub strong { color: var(--text); font-weight: 600; }
-
-    /* ─────────────────────────────────────────
-       JOURNEY — one continuous timeline that
-       merges creative background with life &
-       education, in chronological order.
-       Left rail: hairline + coloured dots.
-    ───────────────────────────────────────── */
-    .tl-stack {
-      max-width: 46rem;
-    }
-
-    /* progress dots — one per step, click to jump straight there */
-    .tl-progress {
-      display:       flex;
-      flex-wrap:     wrap;
-      gap:           0.5rem;
-      margin-bottom: 1.5rem;
-    }
-    .tl-dot-btn {
-      width:         11px;
-      height:        11px;
-      padding:       0;
-      border:        none;
-      border-radius: 50%;
-      background:    var(--muted);
-      opacity:       0.35;
-      cursor:        pointer;
-      transition:    opacity 0.15s, transform 0.15s;
-    }
-    .tl-dot-btn:hover     { opacity: 0.75; }
-    .tl-dot-btn.is-seen   { opacity: 0.7; }
-    .tl-dot-btn.is-active { opacity: 1; transform: scale(1.4); }
-
-    /* deck — cards stack absolutely inside; height tracks the top card */
-    .tl-deck {
-      position:   relative;
-      transition: height 0.35s cubic-bezier(.4,0,.2,1);
-    }
-    .tl-deck:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
-
-    /* card — Sequoia window-ish: hairline, 10px radius, soft shadow */
-    .tl-card-stacked {
-      position:      absolute;
-      top:           0;
-      left:          0;
-      right:         0;
-      background:    var(--surface);
-      border:        0.5px solid var(--rule);
-      border-radius: var(--radius);
-      box-shadow:    var(--shadow-card);
-      padding:       1.35rem 1.5rem 1.3rem;
-      cursor:        pointer;
-      transition:    transform 0.35s cubic-bezier(.4,0,.2,1), opacity 0.35s, background 0.15s;
-    }
-    .tl-card-stacked.is-current {
-      position:  relative;
-      transform: none;
-      opacity:   1;
-      z-index:   10;
-    }
-    .tl-deck.at-end .tl-card-stacked.is-current { cursor: default; }
-
-    .tl-card-stacked.is-peek-1 { transform: translateY(8px)  scale(0.97); opacity: 0.7; z-index: 9; pointer-events: none; }
-    .tl-card-stacked.is-peek-2 { transform: translateY(16px) scale(0.94); opacity: 0.4; z-index: 8; pointer-events: none; }
-    .tl-card-stacked.is-peek-3,
-    .tl-card-stacked.is-hidden { transform: translateY(20px) scale(0.92); opacity: 0;   z-index: 1; pointer-events: none; }
-    .tl-card-stacked.is-prev   { transform: translateY(-8px);             opacity: 0;   z-index: 11; pointer-events: none; }
-
-    /* category colours: dot, card tint, date label */
-    .tl-card-stacked.edu,   .tl-dot-btn.edu,   .tl-legend .edu   { --c: var(--edu);  }
-    .tl-card-stacked.other, .tl-dot-btn.other, .tl-legend .other { --c: var(--other); }
-    .tl-card-stacked.award, .tl-dot-btn.award { --c: var(--pc);   }
-    .tl-dot-btn { background: var(--c, var(--muted)); }
-    .tl-card-stacked {
-      background:   color-mix(in srgb, var(--c, transparent) 10%, var(--surface));
-      border-color: color-mix(in srgb, var(--c, var(--rule)) 45%, var(--rule));
-    }
-    .tl-card-stacked.is-current:hover { background: color-mix(in srgb, var(--c, transparent) 15%, var(--surface)); }
-    .tl-card-stacked .tl-when { color: var(--c, var(--muted)); }
-
-    .tl-legend {
-      margin-left: auto;
-      display:     flex;
-      flex-wrap:   wrap;
-      gap:         0.9rem;
-      font-family: var(--ff-mono);
-      font-size:   0.68rem;
-      color:       var(--muted);
-    }
-    .tl-legend span { display: inline-flex; align-items: center; gap: 0.35rem; }
-    .tl-legend span::before {
-      content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--c);
-    }
-
-    /* prev/next + counter, under the deck */
-    .tl-controls {
-      position:    relative;
-      z-index:     20;
-      display:     flex;
-      flex-wrap:   wrap;
-      align-items: center;
-      gap:         1rem;
-      margin-top:  1.6rem;
-    }
-    .tl-nav-btn {
-      width:          2.25rem;
-      height:         2.25rem;
-      border-radius:  0;
-      border:         1px solid var(--rule);
-      background:     var(--surface);
-      color:          var(--text);
-      font-size:      1.1rem;
-      line-height:    1;
-      display:        flex;
-      align-items:    center;
-      justify-content: center;
-      cursor:         pointer;
-      transition:     background 0.15s, opacity 0.15s;
-    }
-    .tl-nav-btn:hover:not(:disabled) { background: var(--surface-2); }
-    .tl-nav-btn:disabled { opacity: 0.35; cursor: default; }
-    .tl-counter {
-      font-family:    var(--ff-mono);
-      font-size:      0.75rem;
-      letter-spacing: 0.05em;
-      color:          var(--muted);
-      min-width:      3.2rem;
-    }
-
-    .tl-when {
-      font-family:    var(--ff-mono);
-      font-size:      0.7rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color:          var(--muted);
-      margin-bottom:  0.45rem;
-    }
-    .tl-title {
-      font-family:    var(--ff-display);
-      font-weight:    700;
-      font-size:      1.25rem;
-      letter-spacing: -0.015em;
-      margin-bottom:  0.5rem;
-    }
-    .tl-text {
-      font-size:   0.9rem;
-      line-height: 1.7;
-      color:       var(--muted);
-      max-width:   46rem;
-    }
-    .tl-text strong { color: var(--text); font-weight: 600; }
-    .tl-text a { color: var(--accent); text-decoration: none; }
-    .tl-text a:hover { text-decoration: underline; }
-
-    /* Cert/award badges — bottom-right of a card, tooltip on hover/tap */
-    .tl-badges {
-      position:    absolute;
-      bottom:      0.9rem;
-      right:       1rem;
-      display:     flex;
-      gap:         0.5rem;
-      align-items: center;
-    }
-    .life-cert-badge {
-      position:       relative;
-      font-size:      1rem;
-      cursor:         pointer;
-      line-height:    1;
-      padding:        0.5rem;
-      margin:         -0.5rem;
-      touch-action:   manipulation;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .life-cert-badge::after {
-      content:        attr(data-tooltip);
-      position:       absolute;
-      bottom:         calc(100% + 6px);
-      right:          0;
-      white-space:    nowrap;
-      font-family:    var(--ff-mono);
-      font-size:      0.68rem;
-      color:          var(--text);
-      background:     var(--surface-2);
-      border:         1px solid var(--rule);
-      box-shadow:     var(--shadow-card);
-      padding:        0.4rem 0.6rem;
-      opacity:        0;
-      pointer-events: none;
-      transition:     opacity 0.2s;
-      z-index:        5;
-    }
-    .life-cert-badge:hover::after,
-    .life-cert-badge.active::after { opacity: 1; }
-    /* keep text clear of the badges */
-    .tl-card-stacked:has(.tl-badges) .tl-text { padding-right: 4.5rem; }
-
-    /* ─────────────────────────────────────────
-       POCKETCHOP — featured app, presented
-       inside a macOS window frame so it reads
-       like a product page. Shareable anchor.
-    ───────────────────────────────────────── */
-    #pocketchop { padding: 4.5rem 0; border-top: 0.5px solid var(--rule); }
-
-    .pc-window {
-      background:    var(--surface);
-      border:        0.5px solid var(--rule);
-      border-radius: 12px;
-      box-shadow:    var(--shadow-window);
-      overflow:      hidden;
-    }
-    /* titlebar with traffic lights */
-    .pc-titlebar {
-      display:       flex;
-      align-items:   center;
-      gap:           0.75rem;
-      padding:       0.7rem 1.1rem;
-      background:    var(--surface-2);
-      border-bottom: 0.5px solid var(--rule);
-    }
-    .pc-lights { display: flex; gap: 7px; }
-    .pc-light  { width: 12px; height: 12px; border-radius: 50%; }
-    .pc-light--r { background: #FF5F57; }
-    .pc-light--y { background: #FEBC2E; }
-    .pc-light--g { background: #28C840; }
-    .pc-window-title {
-      flex:           1;
-      text-align:     center;
-      font-family:    var(--ff-body);
-      font-weight:    600;
-      font-size:      0.78rem;
-      color:          var(--muted);
-      /* offset the traffic-light width so the title is optically centred */
-      margin-right:   calc(12px * 3 + 14px);
-    }
-
-    .pc-body { padding: 2.5rem; }
-
-    .featured-layout {
-      display:     grid;
-      grid-template-columns: 1fr 1.1fr;
-      gap:         3.5rem;
-      align-items: start;
-    }
-    .pc-icon {
-      width:         84px;
-      height:        84px;
-      border-radius: 19px;
-      display:       block;
-      margin-bottom: 1.5rem;
-      box-shadow:    var(--shadow-card);
-    }
-    .featured-title {
-      font-family:    var(--ff-display);
-      font-weight:    800;
-      font-size:      clamp(2.4rem, 5.5vw, 4rem);
-      line-height:    1.0;
-      letter-spacing: -0.025em;
-      margin-bottom:  1.2rem;
-    }
-    .featured-title em { font-style: normal; color: var(--pc); }
-
-    .featured-tagline {
-      font-size:     clamp(1rem, 1.5vw, 1.12rem);
-      line-height:   1.65;
-      color:         var(--muted);
-      margin-bottom: 1.8rem;
-      border-left:   2px solid var(--pc);
-      padding-left:  1.1rem;
-    }
-    .featured-meta { display: flex; flex-direction: column; gap: 0.45rem; }
-    .featured-meta-item {
-      display:     flex;
-      gap:         1rem;
-      font-size:   0.8rem;
-      border-top:  0.5px solid var(--rule);
-      padding-top: 0.45rem;
-    }
-    .featured-meta-key {
-      color:          var(--muted);
-      min-width:      84px;
-      font-weight:    600;
-      font-size:      0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      padding-top:    0.1rem;
-    }
-    .featured-meta-val { color: var(--text); }
-    .featured-meta-val a {
-      color: var(--pc);
-      text-decoration: none;
-    }
-    .featured-meta-val a:hover { text-decoration: underline; }
-
-    .featured-section { margin-bottom: 2.2rem; }
-    .featured-section-label {
-      font-family:    var(--ff-body);
-      font-weight:    600;
-      font-size:      0.72rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color:          var(--pc);
-      margin-bottom:  0.6rem;
-    }
-    .featured-section-text {
-      font-size:   0.93rem;
-      line-height: 1.75;
-      color:       var(--muted);
-    }
-    .featured-section-text strong { color: var(--text); font-weight: 600; }
-
-    .pc-cta-row {
-      display:   flex;
-      flex-wrap: wrap;
-      gap:       0.6rem;
-      margin-top: 2rem;
-    }
-
-    /* ─────────────────────────────────────────
-       ACADEMY APPS — responsive card grid.
-    ───────────────────────────────────────── */
-    .apps-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-      gap:     1rem;
-    }
-    .app-card {
-      background:    var(--surface);
-      border:        0.5px solid var(--rule);
-      border-radius: var(--radius);
-      box-shadow:    var(--shadow-card);
-      padding:       1.5rem 1.4rem;
-      min-height:    250px;
-      display:       flex;
-      flex-direction: column;
-      transition:    background 0.15s;
-    }
-    .app-card:hover { background: var(--surface-2); }
-
-    .app-icon {
-      width:         64px;
-      height:        64px;
-      border-radius: 14px;
-      margin-bottom: 1.2rem;
-      display:       block;
-      flex-shrink:   0;
-      overflow:      hidden;
-    }
-    /* Theme-aware icons: dark variant by default, light variant in light theme */
-    .app-icon .app-icon--light { display: none; }
-    [data-theme="light"] .app-icon .app-icon--dark  { display: none; }
-    [data-theme="light"] .app-icon .app-icon--light { display: block; }
-    .app-icon--placeholder {
-      background: linear-gradient(145deg, #555 0%, #e8e8e8 100%);
-    }
-    [data-theme="light"] .app-icon--placeholder {
-      background: linear-gradient(145deg, #aaa 0%, #111 100%);
-    }
-    .app-name {
-      font-family:    var(--ff-display);
-      font-weight:    700;
-      font-size:      1.05rem;
-      letter-spacing: -0.01em;
-      margin-bottom:  0.5rem;
-    }
-    .app-bottom { margin-top: auto; }
-    .app-desc {
-      font-size:     0.82rem;
-      line-height:   1.65;
-      color:         var(--muted);
-      margin-bottom: 0.9rem;
-    }
-    .app-links {
-      display:   flex;
-      gap:       0.4rem;
-      flex-wrap: wrap;
-    }
-
-    /* ─────────────────────────────────────────
-       BUTTONS & LABELS — one element for every
-       pill, badge and button on the page:
-       square corners, hairline, monospace.
-    ───────────────────────────────────────── */
-    .domain-pill, .hero-award, .featured-badge,
-    .pc-btn, .app-link, .theme-toggle {
-      display:         inline-flex;
-      align-items:     center;
-      gap:             0.45rem;
-      font-family:     var(--ff-mono);
-      font-weight:     500;
-      font-size:       0.72rem;
-      letter-spacing:  0.02em;
-      line-height:     1;
-      padding:         0.55rem 0.8rem;
-      border:          1px solid var(--rule);
-      border-radius:   0;
-      color:           var(--text);
-      background:      transparent;
-      text-decoration: none;
-      white-space:     nowrap;
-      cursor:          pointer;
-      transition:      background 0.15s, border-color 0.15s, opacity 0.15s;
-    }
-    .domain-pill, .featured-badge { cursor: default; }
-    .hero-award:hover, .pc-btn:hover, .app-link:hover, .theme-toggle:hover {
-      background:   var(--hover-surface);
-      border-color: var(--muted);
-    }
-    /* domain colour survives as a small square marker */
-    .domain-pill::before {
-      content:    "";
-      width:      6px;
-      height:     6px;
-      background: currentColor;
-    }
-    .domain-pill.mat::before { background: var(--mat); }
-    .domain-pill.snd::before { background: var(--snd); }
-    .domain-pill.cod::before { background: var(--cod); }
-    .featured-badge { margin-bottom: 1.8rem; }
-    .pc-btn--primary,
-    .pc-btn--primary:hover {
-      background:   var(--text);
-      border-color: var(--text);
-      color:        var(--bg);
-    }
-    .pc-btn--primary:hover { opacity: 0.85; }
-    .app-link { padding: 0.4rem 0.6rem; font-size: 0.68rem; }
-    .app-link--disabled {
-      color:          var(--muted);
-      opacity:        0.4;
-      pointer-events: none;
-    }
-
-    /* ─────────────────────────────────────────
-       RELEASES — Spotify embeds, horizontal scroll
-    ───────────────────────────────────────── */
-    .hscroll-wrap {
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      padding-bottom: 1rem;
-      /* full-bleed: track runs edge to edge of the window, content stays
-         aligned with the page column via the track's padding */
-      margin-left: calc(50% - 50vw);
-      width:       100vw;
-    }
-    /* --gutter: same inset as the track padding, so cards and scrollbar
-       both line up with the page column */
-    .hscroll-wrap { --gutter: max(2rem, calc((100vw - 1120px) / 2 + 2rem)); }
-    .hscroll-wrap::-webkit-scrollbar       { height: 3px; }
-    .hscroll-wrap::-webkit-scrollbar-track { background: var(--rule); margin: 0 var(--gutter); }
-    .hscroll-wrap::-webkit-scrollbar-thumb { background: var(--muted); }
-
-    .hscroll-track {
-      display: flex;
-      width:   max-content;
-      padding: 0 var(--gutter);
-    }
-    .release-card {
-      width:        clamp(260px, 26vw, 300px);
-      flex-shrink:  0;
-      margin-right: 1.25rem;
-    }
-    .release-card:last-child { margin-right: 0; }
-    .release-card iframe {
-      display:       block;
-      width:         100%;
-      height:        352px !important; /* lock box — Spotify JS auto-resizes track embeds otherwise */
-      border:        0;
-      border-radius: 12px;
-    }
-
-    /* ─────────────────────────────────────────
-       GITHUB — pinned repositories, same card
-       language as the rest of the page.
-    ───────────────────────────────────────── */
-    .repo-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap:     1rem;
-    }
-    .repo-card {
-      background:    var(--surface);
-      border:        0.5px solid var(--rule);
-      border-radius: var(--radius);
-      box-shadow:    var(--shadow-card);
-      padding:       1.3rem 1.4rem;
-      display:       flex;
-      flex-direction: column;
-      gap:           0.6rem;
-      text-decoration: none;
-      color:         var(--text);
-      transition:    background 0.15s;
-    }
-    .repo-card:hover { background: var(--surface-2); }
-    .repo-name {
-      display:        flex;
-      align-items:    center;
-      gap:            0.5rem;
-      font-family:    var(--ff-display);
-      font-weight:    600;
-      font-size:      0.98rem;
-      letter-spacing: -0.01em;
-      word-break:     break-word;
-    }
-    .repo-name svg { width: 16px; height: 16px; flex-shrink: 0; color: var(--muted); }
-    .repo-desc {
-      font-size:   0.82rem;
-      line-height: 1.65;
-      color:       var(--muted);
-    }
-    .repo-lang {
-      margin-top:  auto;
-      display:     flex;
-      align-items: center;
-      gap:         0.4rem;
-      font-size:   0.75rem;
-      color:       var(--muted);
-    }
-    .repo-lang i {
-      width:         10px;
-      height:        10px;
-      border-radius: 50%;
-      background:    var(--lang);
-    }
-
-    /* ─────────────────────────────────────────
-       CONTACT
-    ───────────────────────────────────────── */
-    .contact-cta {
-      font-family:    var(--ff-display);
-      font-weight:    800;
-      font-size:      clamp(2.2rem, 6vw, 4.5rem);
-      letter-spacing: -0.025em;
-      line-height:    1.02;
-      margin-bottom:  3rem;
-    }
-    .contact-links-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap:     1rem;
-    }
-    .contact-link-block {
-      background:    var(--surface);
-      border:        0.5px solid var(--rule);
-      border-radius: var(--radius);
-      box-shadow:    var(--shadow-card);
-      padding:       1.4rem 1.5rem;
-      text-decoration: none;
-      color:         var(--text);
-      display:       block;
-      transition:    background 0.15s;
-    }
-    .contact-link-block:hover { background: var(--surface-2); }
-
-    .contact-link-label {
-      font-family:    var(--ff-body);
-      font-weight:    600;
-      font-size:      0.72rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color:          var(--muted);
-      margin-bottom:  0.4rem;
-      display:        block;
-    }
-    .contact-link-val {
-      font-size:  0.82rem;
-      word-break: break-word;
-    }
-    .contact-link-icon {
-      display:       block;
-      color:         var(--muted);
-      margin-bottom: 1rem;
-      transition:    color 0.15s;
-    }
-    .contact-link-icon svg { width: 22px; height: 22px; display: block; }
-    .contact-link-block:hover .contact-link-icon { color: var(--text); }
-
-    /* ─────────────────────────────────────────
-       FOOTER
-    ───────────────────────────────────────── */
-    footer {
-      border-top: 0.5px solid var(--rule);
-      padding:    1.5rem 2rem;
-      display:    flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap:  wrap;
-      gap:        1rem;
-      max-width:  1120px;
-      margin:     0 auto;
-    }
-    .footer-left {
-      font-family: var(--ff-body);
-      font-weight: 500;
-      font-size:   0.7rem;
-      color:       var(--muted);
-    }
-
-    /* ─────────────────────────────────────────
-       SCROLL REVEAL
-    ───────────────────────────────────────── */
-    .reveal {
-      opacity:    0;
-      transform:  translateY(16px);
-      transition: opacity 0.55s ease, transform 0.55s ease;
-    }
-    .reveal.in {
-      opacity:   1;
-      transform: none;
-    }
-
-    /* ─────────────────────────────────────────
-       REDUCED MOTION
-    ───────────────────────────────────────── */
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .reveal { opacity: 1 !important; transform: none !important; }
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-      }
-    }
-
-    /* ─────────────────────────────────────────
-       RESPONSIVE — MOBILE  (≤768px)
-    ───────────────────────────────────────── */
-    @media (max-width: 768px) {
-      #navbar      { padding: calc(0.6rem + env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) 0.6rem max(1rem, env(safe-area-inset-left)); }
-      .nav-links a { display: none; }
-      .nav-lang a  { display: inline; }
-
-      .shell { padding: 0 1.15rem; }
-
-      #hero { padding: 2.5rem 0 3rem; }
-      .hero-content { grid-template-columns: 1fr; gap: 2rem; }
-
-      section.content-section, #pocketchop { padding: 3rem 0; }
-
-
-      .pc-body { padding: 1.5rem 1.25rem; }
-      .featured-layout { grid-template-columns: 1fr; gap: 2.2rem; }
-
-      .hscroll-wrap  { --gutter: 1.15rem; }
-      .repo-grid     { grid-template-columns: 1fr; }
-    }
-
-  </style>
-
-  <!-- Fallback: if JS is disabled, reveal-animated content must still show -->
+  <link rel="stylesheet" href="assets/style.css"/>
+  <script src="assets/main.js" defer></script>
   <noscript><style>.reveal{opacity:1 !important;transform:none !important;}</style></noscript>
 </head>
 <body>
 
-  <!-- ═══════════════════════════════════════
-       NAVBAR
-       Frosted toolbar. Logo + HART on load;
-       swaps to "Fabio Antonucci" after the
-       cover image scrolls out of view.
-  ═══════════════════════════════════════ -->
   <nav id="navbar" aria-label="Navigazione del sito">
-
     <div class="nav-brand">
-      <img class="nav-logo nav-logo--dark"  src="Resources/hartTee_dark.png"  alt="Logo HART" width="28" height="28" decoding="async">
-      <img class="nav-logo nav-logo--light" src="Resources/hartTee_light.png" alt="Logo HART" width="28" height="28" decoding="async" loading="lazy">
+      <img class="nav-logo nav-logo--dark"  src="Resources/logo_dark.png"  alt="HART logo" width="26" height="26">
+      <img class="nav-logo nav-logo--light" src="Resources/logo_light.png" alt="HART logo" width="26" height="26" loading="lazy">
       <span class="nav-wordmark">HART</span>
     </div>
 
@@ -1020,258 +56,146 @@
         <a href="index-it.html" class="active">IT</a>
         <a href="index-es.html">ES</a>
       </span>
-      <button class="theme-toggle" id="theme-toggle" aria-label="Cambia tema chiaro/scuro">Chiaro</button>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Cambia tema chiaro/scuro" data-label-light="Chiaro" data-label-dark="Scuro">Chiaro</button>
     </div>
-
   </nav>
 
 
-  <!-- ═══════════════════════════════════════
-       COVER IMAGE
-  ═══════════════════════════════════════ -->
   <section id="cover-gallery" aria-label="Artwork di copertina">
-  <canvas id="pixelCanvas"></canvas>
-</section>
+    <canvas id="pixelCanvas"></canvas>
+  </section>
 
 
   <div class="shell">
 
-  <!-- ═══════════════════════════════════════
-       HERO
-  ═══════════════════════════════════════ -->
+  <!-- HERO -->
   <section id="hero" aria-label="Introduzione">
     <div class="hero-content reveal">
-
-      <div class="hero-left">
-        <h1 class="hero-title">Fabio<br>Antonucci</h1>
-        <div class="hero-domains">
-          <span class="domain-pill mat">Ing. dei materiali</span>
-          <span class="domain-pill snd">Musica e suono</span>
-          <span class="domain-pill cod">iOS / codice</span>
-        </div>
-      </div>
-
-      <div class="hero-right">
-        <p class="hero-desc">
-          Studente magistrale in <strong>Ingegneria dei Materiali</strong> alla Federico II.
-          <strong>Produttore di musica elettronica.</strong>
-          Ex studente dell'<strong>Apple Developer Academy</strong> e vincitore della Swift Student Challenge 2026.
-        </p>
+      <h1 class="hero-title">Fabio<br>Antonucci</h1>
+      <div>
+        <p class="hero-desc">Studente magistrale in <strong>Ingegneria dei Materiali</strong> alla Federico II. <strong>Produttore di musica elettronica</strong> come Hart. Ex studente dell'<strong>Apple Developer Academy</strong> e vincitore della Swift Student Challenge 2026.</p>
         <div class="hero-location">Napoli, Italia</div>
-        <a class="hero-award" href="https://apps.apple.com/it/app/pocketchop/id6770474050?l=en-GB" target="_blank" rel="noopener">PocketChop — Disponibile sull'App Store</a>
+        <a class="btn" href="https://apps.apple.com/it/app/pocketchop/id6770474050?l=en-GB" target="_blank" rel="noopener">PocketChop sull'App Store</a>
       </div>
-
     </div>
   </section>
 
 
-  <!-- ═══════════════════════════════════════
-       JOURNEY
-       Life & education and creative background,
-       merged into one chronological thread.
-       Ends with the fields all of it adds up to.
-  ═══════════════════════════════════════ -->
+  <!-- JOURNEY -->
   <section id="journey" class="content-section">
 
-    <div class="reveal">
-      <p class="eyebrow">2001 → Oggi · Napoli</p>
+    <div class="section-head reveal">
+      <p class="eyebrow">2014 → Oggi</p>
       <h2 class="section-h">Chi sono.</h2>
-      <p class="section-sub">Ingegneria, design, suono e codice — sempre guidato dalla curiosità.</p>
     </div>
 
     <div class="tl-stack reveal">
 
       <div class="tl-progress" role="tablist" aria-label="Tappe del percorso">
-        <button type="button" class="tl-dot-btn other is-active" data-index="0" role="tab" aria-selected="true" aria-label="1. Napoli"></button>
-        <button type="button" class="tl-dot-btn other" data-index="1" role="tab" aria-selected="false" aria-label="2. Design e disegno"></button>
-        <button type="button" class="tl-dot-btn other" data-index="2" role="tab" aria-selected="false" aria-label="3. Primo computer"></button>
-        <button type="button" class="tl-dot-btn other" data-index="3" role="tab" aria-selected="false" aria-label="4. Primi beat — produzione musicale"></button>
-        <button type="button" class="tl-dot-btn edu" data-index="4" role="tab" aria-selected="false" aria-label="5. Liceo Scientifico"></button>
-        <button type="button" class="tl-dot-btn edu" data-index="5" role="tab" aria-selected="false" aria-label="6. Birmingham"></button>
-        <button type="button" class="tl-dot-btn edu" data-index="6" role="tab" aria-selected="false" aria-label="7. Ingegneria dei materiali — triennale"></button>
-        <button type="button" class="tl-dot-btn other" data-index="7" role="tab" aria-selected="false" aria-label="8. Vesuvius Soul Records"></button>
-        <button type="button" class="tl-dot-btn edu" data-index="8" role="tab" aria-selected="false" aria-label="9. Tecnico del suono — EQF 4"></button>
-        <button type="button" class="tl-dot-btn other" data-index="9" role="tab" aria-selected="false" aria-label="10. Audiovisivo"></button>
-        <button type="button" class="tl-dot-btn edu" data-index="10" role="tab" aria-selected="false" aria-label="11. Ingegneria dei materiali — magistrale"></button>
-        <button type="button" class="tl-dot-btn edu" data-index="11" role="tab" aria-selected="false" aria-label="12. Apple Developer Academy"></button>
-        <button type="button" class="tl-dot-btn award" data-index="12" role="tab" aria-selected="false" aria-label="13. Swift Student Challenge — vincitore"></button>
+        <button type="button" class="tl-dot-btn snd is-active" data-index="0" role="tab" aria-selected="true" aria-label="1. Produzione musicale"></button>
+        <button type="button" class="tl-dot-btn mat" data-index="1" role="tab" aria-selected="false" aria-label="2. Liceo Scientifico"></button>
+        <button type="button" class="tl-dot-btn " data-index="2" role="tab" aria-selected="false" aria-label="3. Cambridge English C1"></button>
+        <button type="button" class="tl-dot-btn mat" data-index="3" role="tab" aria-selected="false" aria-label="4. Ingegneria dei Materiali — Triennale"></button>
+        <button type="button" class="tl-dot-btn snd" data-index="4" role="tab" aria-selected="false" aria-label="5. Tecnico del suono — EQF 4"></button>
+        <button type="button" class="tl-dot-btn mat" data-index="5" role="tab" aria-selected="false" aria-label="6. Ingegneria dei Materiali — Magistrale"></button>
+        <button type="button" class="tl-dot-btn cod" data-index="6" role="tab" aria-selected="false" aria-label="7. Apple Developer Academy"></button>
       </div>
 
-      <div class="tl-deck" tabindex="0" role="group" aria-label="Cronologia personale, clicca sulla card per avanzare" aria-live="polite">
-        <article class="tl-card-stacked other is-current" data-index="0">
-          <div class="tl-when">Maggio 2001</div>
-          <h3 class="tl-title">Napoli</h3>
-          <p class="tl-text">Nato a Napoli.</p>
+      <div class="tl-deck" tabindex="0" role="group" aria-label="Percorso, clicca la scheda per avanzare" aria-live="polite">
+        <article class="tl-card-stacked snd is-current" data-index="0">
+          <div class="tl-when label">2014 — Oggi</div>
+          <h3 class="tl-title">Produzione musicale</h3>
+          <p class="tl-text">Produco dal 2014, pubblico come <a href="#music">Hart</a>. Visual audio-reattivi in TouchDesigner.</p>
         </article>
 
-        <article class="tl-card-stacked other" data-index="1">
-          <div class="tl-when">I primi anni</div>
-          <h3 class="tl-title">Design e disegno</h3>
-          <p class="tl-text">Disegno da quando ero bambino. Ogni progetto inizia ancora su carta.</p>
-        </article>
-
-        <article class="tl-card-stacked other" data-index="2">
-          <div class="tl-when">La prima macchina</div>
-          <h3 class="tl-title">Primo computer</h3>
-          <p class="tl-text">Un regalo di mio padre. Ho smanettato con Linux, impostazioni del BIOS, un po' di codice… L'ho rotto più volte prima di capire come non romperlo.</p>
-        </article>
-
-        <article class="tl-card-stacked other" data-index="3">
-          <div class="tl-when">2014 — Oggi</div>
-          <h3 class="tl-title">Primi beat — produzione musicale</h3>
-          <p class="tl-text">A 14 anni ho aperto una DAW e non l'ho più chiusa. Pubblico come Hart.</p>
-        </article>
-
-        <article class="tl-card-stacked edu" data-index="4">
-          <div class="tl-when">2014 — 2019</div>
+        <article class="tl-card-stacked mat" data-index="1">
+          <div class="tl-when label">2014 — 2019</div>
           <h3 class="tl-title">Liceo Scientifico</h3>
-          <p class="tl-text">Matematica e fisica al Liceo Tito Lucrezio Caro, Napoli.</p>
-          <div class="tl-badges">
-            <span class="life-cert-badge" data-tooltip="1° posto — Giochi d'Autunno, matematica (2015)">🏅</span>
-            <span class="life-cert-badge" data-tooltip="99/100 — quasi...">📋</span>
-          </div>
+          <p class="tl-text">Matematica e fisica. 1° posto ai Giochi d'Autunno (matematica), 2015.</p>
         </article>
 
-        <article class="tl-card-stacked edu" data-index="5">
-          <div class="tl-when">Estate 2018</div>
-          <h3 class="tl-title">Birmingham</h3>
-          <p class="tl-text">Corso di inglese finanziato dall'UE al Bournville College. Cambridge C1 l'anno dopo.</p>
-          <div class="tl-badges">
-            <span class="life-cert-badge" data-tooltip="Certificazione Cambridge C1 di inglese (2019)">🎖️</span>
-          </div>
+        <article class="tl-card-stacked " data-index="2">
+          <div class="tl-when label">2019</div>
+          <h3 class="tl-title">Cambridge English C1</h3>
+          <p class="tl-text">Dopo un corso estivo di inglese a Birmingham.</p>
         </article>
 
-        <article class="tl-card-stacked edu" data-index="6">
-          <div class="tl-when">2019 — 2024</div>
-          <h3 class="tl-title">Ingegneria dei materiali — triennale</h3>
+        <article class="tl-card-stacked mat" data-index="3">
+          <div class="tl-when label">2019 — 2024</div>
+          <h3 class="tl-title">Ingegneria dei Materiali — Triennale</h3>
           <p class="tl-text">Federico II. Tesi sui materiali porosi fonoassorbenti.</p>
-          <div class="tl-badges">
-            <span class="life-cert-badge" data-tooltip="Laurea triennale in Scienza e Ingegneria dei Materiali, L-9 — 101/110">🎓</span>
-          </div>
         </article>
 
-        <article class="tl-card-stacked other" data-index="7">
-          <div class="tl-when">Nov — Dic 2023</div>
-          <h3 class="tl-title">Vesuvius Soul Records</h3>
-          <p class="tl-text">Dietro il bancone di un negozio di dischi a Napoli.</p>
-        </article>
-
-        <article class="tl-card-stacked edu" data-index="8">
-          <div class="tl-when">2024 — 2025</div>
+        <article class="tl-card-stacked snd" data-index="4">
+          <div class="tl-when label">2024 — 2025</div>
           <h3 class="tl-title">Tecnico del suono — EQF 4</h3>
           <p class="tl-text">Qualifica Regione Campania: mixing, sound design, luci e spettacoli dal vivo. Tirocinio al Teatro TAN, Napoli.</p>
-          <div class="tl-badges">
-            <span class="life-cert-badge" data-tooltip="Qualifica EQF 4">📜</span>
-          </div>
         </article>
 
-        <article class="tl-card-stacked other" data-index="9">
-          <div class="tl-when">Lungo il percorso</div>
-          <h3 class="tl-title">Audiovisivo</h3>
-          <p class="tl-text">Visual in tempo reale guidati dal suono, in TouchDesigner.</p>
-        </article>
-
-        <article class="tl-card-stacked edu" data-index="10">
-          <div class="tl-when">Ott 2024 — Oggi</div>
-          <h3 class="tl-title">Ingegneria dei materiali — magistrale</h3>
+        <article class="tl-card-stacked mat" data-index="5">
+          <div class="tl-when label">Ott 2024 — Oggi</div>
+          <h3 class="tl-title">Ingegneria dei Materiali — Magistrale</h3>
           <p class="tl-text">Federico II, con un focus su materiali e suono.</p>
         </article>
 
-        <article class="tl-card-stacked edu" data-index="11">
-          <div class="tl-when">Ott 2025 — Giu 2026</div>
+        <article class="tl-card-stacked cod" data-index="6">
+          <div class="tl-when label">Ott 2025 — Giu 2026</div>
           <h3 class="tl-title">Apple Developer Academy</h3>
-          <p class="tl-text"><a href="#projects">7 app</a> realizzate, diverse con AI on-device.</p>
-        </article>
-
-        <article class="tl-card-stacked award" data-index="12">
-          <div class="tl-when">2026</div>
-          <h3 class="tl-title">Swift Student Challenge — vincitore</h3>
-          <p class="tl-text"><a href="#pocketchop">PocketChop</a>, sample slicer per iPad, tra i vincitori.</p>
+          <p class="tl-text"><a href="#projects">7 app</a> realizzate, diverse con AI on-device. <a href="#pocketchop">PocketChop</a> ha vinto la Swift Student Challenge 2026.</p>
         </article>
       </div>
 
       <div class="tl-controls">
         <button type="button" class="tl-nav-btn tl-nav-prev" aria-label="Precedente" disabled>‹</button>
-        <span class="tl-counter">1 / 13</span>
-        <button type="button" class="tl-nav-btn tl-nav-next" aria-label="Successivo">›</button>
-        <span class="tl-legend" aria-hidden="true"><span class="edu">Formazione</span><span class="other">Altro</span></span>
+        <span class="tl-counter">1 / 7</span>
+        <button type="button" class="tl-nav-btn tl-nav-next" aria-label="Successiva">›</button>
+        <span class="tl-legend" aria-hidden="true"><span class="mat">Ingegneria</span><span class="snd">Musica</span><span class="cod">Codice</span></span>
       </div>
 
     </div>
-
-
   </section>
 
 
-  <!-- ═══════════════════════════════════════
-       POCKETCHOP — featured app in a macOS
-       window frame. Shareable at /#pocketchop.
-  ═══════════════════════════════════════ -->
-  <section id="pocketchop" aria-label="Progetto in evidenza — PocketChop">
+  <!-- POCKETCHOP — shareable at /#pocketchop -->
+  <section id="pocketchop" class="content-section">
 
-    <div class="pc-window reveal">
+    <div class="section-head reveal">
+      <p class="eyebrow">App in evidenza</p>
+      <h2 class="section-h">Vincitore Swift Student Challenge 2026.</h2>
+    </div>
 
-      <div class="pc-titlebar" aria-hidden="true">
-        <span class="pc-lights">
-          <span class="pc-light pc-light--r"></span>
-          <span class="pc-light pc-light--y"></span>
-          <span class="pc-light pc-light--g"></span>
-        </span>
-        <span class="pc-window-title">PocketChop — Swift Student Challenge 2026</span>
-      </div>
+    <div class="card pc-body reveal">
+      <div class="featured-layout">
 
-      <div class="pc-body">
-
-        <span class="featured-badge">Swift Student Challenge 2026 — vincitore</span>
-
-        <div class="featured-layout">
-
-          <!-- Left: icon, title, metadata -->
-          <div class="featured-left">
-            <img src="Resources/PocketChop/PocketChopICON.png" alt="Icona app PocketChop" class="pc-icon" loading="lazy" decoding="async">
-            <h2 class="featured-title">Pocket<em>Chop</em></h2>
-            <p class="featured-tagline">Sample slicer e step sequencer per iPad. Realizzato interamente in Swift Playgrounds.</p>
-            <div class="featured-meta">
-              <div class="featured-meta-item">
-                <span class="featured-meta-key">Piattaforma</span>
-                <span class="featured-meta-val">iPad · iPadOS 18.1+</span>
-              </div>
-              <div class="featured-meta-item">
-                <span class="featured-meta-key">Anno</span>
-                <span class="featured-meta-val">2026</span>
-              </div>
-              <div class="featured-meta-item">
-                <span class="featured-meta-key">Premio</span>
-                <span class="featured-meta-val"><a href="https://developer.apple.com/swift-student-challenge/" target="_blank" rel="noopener">Swift Student Challenge — WWDC 2026</a></span>
-              </div>
-              <div class="featured-meta-item">
-                <span class="featured-meta-key">Stack</span>
-                <span class="featured-meta-val">SwiftUI · AVFoundation · UIKit · <a href="https://github.com/audiokit/audiokit" target="_blank" rel="noopener">AudioKit</a></span>
-              </div>
+        <div>
+          <img src="Resources/PocketChop/icon.webp" alt="Icona dell'app PocketChop" class="pc-icon" width="84" height="84" loading="lazy" decoding="async">
+          <h3 class="featured-title">Pocket<em>Chop</em></h3>
+          <p class="featured-tagline">Sample slicer e step sequencer per iPad. Realizzato interamente in Swift Playgrounds.</p>
+          <div class="featured-meta">
+            <div class="featured-meta-item">
+              <span class="label">Piattaforma</span>
+              <span>iPad · iPadOS 18.1+</span>
+            </div>
+            <div class="featured-meta-item">
+              <span class="label">Stack</span>
+              <span>SwiftUI · AVFoundation · UIKit · <a href="https://github.com/audiokit/audiokit" target="_blank" rel="noopener">AudioKit</a></span>
             </div>
           </div>
+        </div>
 
-          <!-- Right: what it is + personal context + CTAs -->
-          <div class="featured-right">
-
-            <div class="featured-section">
-              <p class="featured-section-label">Cosa fa</p>
-              <p class="featured-section-text">Importa qualsiasi file audio, taglialo in un massimo di 16 regioni con nome, assegna ciascuna a un pad e costruisci pattern in uno <strong>step sequencer a 64 step</strong>. Include piano roll, FX per singolo pad, inviluppi ADSR e registrazione del mix completo — tutto offline, senza bisogno di internet. Linguaggio di design ispirato all'hardware di teenage engineering.</p>
-            </div>
-
-            <div class="featured-section">
-              <p class="featured-section-label">Perché l'ho creato</p>
-              <p class="featured-section-text">Volevo un vero strumento di produzione che girasse interamente su iPad — niente laptop, niente abbonamento. PocketChop sta al centro delle tre cose che faccio: <strong>suono, precisione ingegneristica e artigianato iOS</strong>.</p>
-            </div>
-
-            <div class="pc-cta-row">
-              <a href="https://apps.apple.com/it/app/pocketchop/id6770474050?l=en-GB" target="_blank" rel="noopener" class="pc-btn pc-btn--primary">Scarica dall'App Store</a>
-              <a href="https://testflight.apple.com/join/cAkjF7JV" target="_blank" rel="noopener" class="pc-btn">Prova su TestFlight</a>
-              <a href="https://github.com/haartt/PocketChop-WWDC26" target="_blank" rel="noopener" class="pc-btn">Vedi su GitHub</a>
-              <a href="https://haartt.github.io/PocketChop/" target="_blank" rel="noopener" class="pc-btn">Privacy e descrizione</a>
-              <button class="pc-btn pc-btn--ghost" id="pc-share" type="button">Condividi questa app</button>
-            </div>
-
+        <div>
+          <div class="featured-section">
+            <p class="label">Cosa fa</p>
+            <p class="featured-section-text">Importa qualsiasi file audio, taglialo in un massimo di 16 regioni con nome, assegna ciascuna a un pad e costruisci pattern in uno <strong>step sequencer a 64 step</strong>. Piano roll, FX per pad, inviluppi ADSR, registrazione del mix completo. Funziona interamente offline. Design ispirato all'hardware di teenage engineering.</p>
+          </div>
+          <div class="featured-section">
+            <p class="label">Perché l'ho creato</p>
+            <p class="featured-section-text">Volevo un vero strumento di produzione che girasse interamente su iPad: niente laptop, niente abbonamento.</p>
+          </div>
+          <div class="btn-row">
+            <a href="https://apps.apple.com/it/app/pocketchop/id6770474050?l=en-GB" target="_blank" rel="noopener" class="btn btn--primary">Scarica dall'App Store</a>
+            <a href="https://github.com/haartt/PocketChop-WWDC26" target="_blank" rel="noopener" class="btn">GitHub</a>
+            <a href="https://haartt.github.io/PocketChop/" target="_blank" rel="noopener" class="btn">Supporto e privacy</a>
           </div>
         </div>
 
@@ -1280,116 +204,91 @@
   </section>
 
 
-  <!-- ═══════════════════════════════════════
-       ACADEMY PROJECTS — one card per app.
-  ═══════════════════════════════════════ -->
+  <!-- ACADEMY APPS -->
   <section id="projects" class="content-section">
 
-    <div class="reveal">
+    <div class="section-head reveal">
       <p class="eyebrow">Apple Developer Academy 2025/2026</p>
       <h2 class="section-h">Sette app in nove mesi.</h2>
-      <p class="section-sub">Realizzate durante il mio percorso all'Apple Developer Academy di Napoli.</p>
     </div>
 
     <div class="apps-grid">
 
-      <!-- 1 · Networks -->
       <div class="app-card reveal">
         <div class="app-icon app-icon--placeholder"></div>
         <div class="app-name">Networks</div>
         <div class="app-bottom">
-          <div class="app-desc">Mette in contatto persone con interessi comuni in luoghi diversi. Scopri community nel tuo campo.</div>
-          <div class="app-links">
-            <span class="app-link app-link--disabled">App Store</span>
-            <span class="app-link app-link--disabled">TestFlight</span>
-          </div>
+          <p class="app-desc">Mette in contatto persone con interessi comuni in luoghi diversi.</p>
         </div>
       </div>
 
-      <!-- 2 · Compass -->
       <div class="app-card reveal">
         <div class="app-icon">
-          <img src="Resources/Academy/2_dark.png"  alt="Icona Compass" class="app-icon--dark"  loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;">
-          <img src="Resources/Academy/2_light.png" alt="Icona Compass" class="app-icon--light" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;">
+          <img src="Resources/Academy/2_dark.webp"  alt="Compass icon" class="app-icon--dark"  loading="lazy" decoding="async">
+          <img src="Resources/Academy/2_light.webp" alt="Compass icon" class="app-icon--light" loading="lazy" decoding="async">
         </div>
         <div class="app-name">Compass</div>
         <div class="app-bottom">
-          <div class="app-desc">App di oroscopo quotidiano basata su FoundationModels — totalmente locale e offline. Nessun server, nessun tracciamento.</div>
+          <p class="app-desc">App di frasi del giorno basata su FoundationModels. Funziona interamente sul dispositivo, offline.</p>
           <div class="app-links">
-            <a href="https://github.com/haartt/Quotes" target="_blank" rel="noopener" class="app-link app-link--gh">GitHub</a>
-            <span class="app-link app-link--disabled">TestFlight</span>
+            <a href="https://github.com/haartt/Quotes" target="_blank" rel="noopener" class="btn btn--small">GitHub</a>
           </div>
         </div>
       </div>
 
-      <!-- 3 · Storease -->
       <div class="app-card reveal">
-        <div class="app-icon">
-          <img src="Resources/Academy/3.png" alt="Icona Storease" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;">
-        </div>
+        <div class="app-icon"><img src="Resources/Academy/3.webp" alt="Storease icon" loading="lazy" decoding="async"></div>
         <div class="app-name">Storease</div>
         <div class="app-bottom">
-          <div class="app-desc">Inquadra una foto con la fotocamera — Vision + FoundationModels generano opzioni narrative ramificate sul dispositivo. I ricordi diventano racconto.</div>
+          <p class="app-desc">Inquadra una foto: Vision e FoundationModels generano storie a bivi direttamente sul dispositivo.</p>
           <div class="app-links">
-            <a href="https://github.com/haartt/Storease" target="_blank" rel="noopener" class="app-link app-link--gh">GitHub</a>
-            <a href="https://testflight.apple.com/join/sT3aReAsE" target="_blank" rel="noopener" class="app-link app-link--tf">TestFlight</a>
+            <a href="https://github.com/haartt/Storease" target="_blank" rel="noopener" class="btn btn--small">GitHub</a>
+            <a href="https://testflight.apple.com/join/sT3aReAsE" target="_blank" rel="noopener" class="btn btn--small">TestFlight</a>
           </div>
         </div>
       </div>
 
-      <!-- 4 · HeritageExplorer -->
       <div class="app-card reveal">
         <div class="app-icon app-icon--placeholder"></div>
         <div class="app-name">Heritage Explorer</div>
         <div class="app-bottom">
-          <div class="app-desc">Esperienza AR che sovrappone il contesto storico a ciò che ti circonda. Progetto in pausa — scrivimi se vuoi continuarlo.</div>
+          <p class="app-desc">Esperienza AR che sovrappone il contesto storico a ciò che ti circonda. In pausa.</p>
           <div class="app-links">
-            <span class="app-link app-link--disabled">App Store</span>
-            <a href="https://testflight.apple.com/join/hErItAgE0" target="_blank" rel="noopener" class="app-link app-link--tf">TestFlight</a>
+            <a href="https://testflight.apple.com/join/hErItAgE0" target="_blank" rel="noopener" class="btn btn--small">TestFlight</a>
           </div>
         </div>
       </div>
 
-      <!-- 5 · 2089: The Breaking Point -->
       <div class="app-card reveal">
-        <div class="app-icon">
-          <img src="Resources/Academy/5.png" alt="Icona 2089" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;">
-        </div>
+        <div class="app-icon"><img src="Resources/Academy/5.webp" alt="2089 icon" loading="lazy" decoding="async"></div>
         <div class="app-name">2089</div>
         <div class="app-bottom">
-          <div class="app-desc">Gioco decisionale ambientato al punto di rottura dell'umanità. Tre fazioni, un giocatore — le tue scelte determinano l'esito.</div>
+          <p class="app-desc">Gioco decisionale ambientato al punto di rottura dell'umanità. Tre fazioni, un giocatore; le tue scelte decidono il finale.</p>
           <div class="app-links">
-            <span class="app-link app-link--disabled">App Store</span>
-            <a href="https://testflight.apple.com/join/2O89bRkPt" target="_blank" rel="noopener" class="app-link app-link--tf">TestFlight</a>
+            <a href="https://testflight.apple.com/join/2O89bRkPt" target="_blank" rel="noopener" class="btn btn--small">TestFlight</a>
           </div>
         </div>
       </div>
 
-      <!-- 6 · Zest -->
       <div class="app-card reveal">
         <div class="app-icon app-icon--placeholder"></div>
         <div class="app-name">Zest</div>
         <div class="app-bottom">
-          <div class="app-desc">App per la corsa che modula i parametri di riproduzione audio in tempo reale in base al tuo movimento. Il movimento diventa lo strumento.</div>
+          <p class="app-desc">App per la corsa che modifica la riproduzione audio in tempo reale in base al movimento.</p>
           <div class="app-links">
-            <a href="https://github.com/haartt/Zest" target="_blank" rel="noopener" class="app-link app-link--gh">GitHub</a>
-            <span class="app-link app-link--disabled">TestFlight</span>
+            <a href="https://github.com/haartt/Zest" target="_blank" rel="noopener" class="btn btn--small">GitHub</a>
           </div>
         </div>
       </div>
 
-      <!-- 7 · Tinto -->
       <div class="app-card reveal">
-        <div class="app-icon">
-          <img src="Resources/Academy/7.png" alt="Icona Tinto" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;">
-        </div>
+        <div class="app-icon"><img src="Resources/Academy/7.webp" alt="Tinto icon" loading="lazy" decoding="async"></div>
         <div class="app-name">Tinto</div>
         <div class="app-bottom">
-          <div class="app-desc">Compagno da museo per bambini. Scansiona un'opera, estrai la sua palette, mescola i colori primari per sbloccare ogni tonalità.</div>
+          <p class="app-desc">Compagno da museo per bambini. Scansiona un'opera, estrai la palette, mescola i colori primari per sbloccare ogni tonalità.</p>
           <div class="app-links">
-            <a href="https://github.com/fatima-shekarabi/Tinto-Project" target="_blank" rel="noopener" class="app-link app-link--gh">GitHub</a>
-            <a href="https://apps.apple.com/in/app/tinto-your-museum-buddy/id6777824863" target="_blank" rel="noopener" class="app-link app-link--store">App Store</a>
-            <a href="https://testflight.apple.com/join/9Qy3SEjM" target="_blank" rel="noopener" class="app-link app-link--tf">TestFlight</a>
+            <a href="https://apps.apple.com/in/app/tinto-your-museum-buddy/id6777824863" target="_blank" rel="noopener" class="btn btn--small">App Store</a>
+            <a href="https://github.com/fatima-shekarabi/Tinto-Project" target="_blank" rel="noopener" class="btn btn--small">GitHub</a>
           </div>
         </div>
       </div>
@@ -1398,19 +297,16 @@
   </section>
 
 
-  <!-- ═══════════════════════════════════════
-       MUSIC — releases as Hart.
-  ═══════════════════════════════════════ -->
+  <!-- MUSIC -->
   <section id="music" class="content-section">
 
-    <div class="reveal">
-      <p class="eyebrow">Hart · Produzione e artwork</p>
+    <div class="section-head reveal">
+      <p class="eyebrow">Hart</p>
       <h2 class="section-h">Uscite.</h2>
-      <p class="section-sub">Parte del mio lavoro da producer, la punta dell'iceberg…</p>
     </div>
 
     <div class="hscroll-wrap">
-      <div class="hscroll-track releases-track" role="list">
+      <div class="hscroll-track" role="list">
         <div class="release-card reveal" role="listitem"><iframe loading="lazy" height="352" src="https://open.spotify.com/embed/album/6a1fwt1CKS29SBDwQy16wP?utm_source=generator" title="Dollar — Hart on Spotify" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe></div>
         <div class="release-card reveal" role="listitem"><iframe loading="lazy" height="352" src="https://open.spotify.com/embed/album/0D4wYzpGaY7HM7ytaetimk?utm_source=generator" title="Nitemarez — Hart on Spotify" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe></div>
         <div class="release-card reveal" role="listitem"><iframe loading="lazy" height="352" src="https://open.spotify.com/embed/album/1RoKDwToTQCpQzAMy1i5cs?utm_source=generator" title="Communicate — Hart on Spotify" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe></div>
@@ -1424,472 +320,69 @@
         <div class="release-card reveal" role="listitem"><iframe loading="lazy" height="352" src="https://open.spotify.com/embed/album/5q1g07oJqtevSBCXYmkf1B?utm_source=generator" title="Communicate (Instrumental Version) — Hart on Spotify" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe></div>
       </div>
     </div>
-
   </section>
 
 
-  <!-- ═══════════════════════════════════════
-       GITHUB — pinned repositories.
-  ═══════════════════════════════════════ -->
+  <!-- GITHUB -->
   <section id="github" class="content-section">
 
-    <div class="reveal">
+    <div class="section-head reveal">
       <p class="eyebrow">github.com/haartt</p>
       <h2 class="section-h">Su GitHub.</h2>
-      <p class="section-sub">Ciò su cui sto lavorando ora.</p>
     </div>
 
     <div class="repo-grid">
       <a class="repo-card reveal" href="https://github.com/haartt/Georadar-Report-Generator" target="_blank" rel="noopener">
-        <span class="repo-name"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.07 1.05A2.5 2.5 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.5 2.5 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.09a.25.25 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg>Georadar-Report-Generator</span>
-        <span class="repo-desc">Dai dati di rilievo GPR (IDS u-NEXT / Opera Duo) a una relazione tecnica PDF completa con disegni in scala. Disponibile su richiesta: gratuito per ricerca e didattica, con licenza per uso commerciale.</span>
-      </a>
-      <a class="repo-card reveal" href="https://github.com/haartt/PocketChop" target="_blank" rel="noopener">
-        <span class="repo-name"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.07 1.05A2.5 2.5 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.5 2.5 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.09a.25.25 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg>PocketChop</span>
-        <span class="repo-desc">Pagina privacy e supporto di PocketChop, vincitore WWDC26.</span>
-        <span class="repo-lang"><i style="--lang:#E34C26"></i>HTML</span>
-      </a>
-      <a class="repo-card reveal" href="https://github.com/haartt/haartt.github.io" target="_blank" rel="noopener">
-        <span class="repo-name"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.07 1.05A2.5 2.5 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.5 2.5 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.09a.25.25 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg>haartt.github.io</span>
-        <span class="repo-desc">Il codice di questo sito.</span>
-        <span class="repo-lang"><i style="--lang:#E34C26"></i>HTML</span>
-      </a>
-      <a class="repo-card reveal" href="https://github.com/haartt/Tinto" target="_blank" rel="noopener">
-        <span class="repo-name"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.07 1.05A2.5 2.5 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.5 2.5 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.09a.25.25 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg>Tinto</span>
-        <span class="repo-desc">Il tuo amico al museo. I bambini scansionano un dipinto, ne sbloccano i colori con un gioco di mescolanza e dipingono il loro capolavoro. iPhone e iPad.</span>
+        <span class="repo-name"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.07 1.05A2.5 2.5 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.5 2.5 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.09a.25.25 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg> Georadar-Report-Generator</span>
+        <span class="repo-desc">Dai dati di rilievo GPR (IDS u-NEXT / Opera Duo) a un report tecnico PDF completo con tavole in scala. Disponibile su richiesta.</span>
       </a>
       <a class="repo-card reveal" href="https://github.com/haartt/Razer-macOS-2" target="_blank" rel="noopener">
-        <span class="repo-name"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.07 1.05A2.5 2.5 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.5 2.5 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.09a.25.25 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg>Razer-macOS-2</span>
-        <span class="repo-desc">App macOS nativa per mouse Razer: livelli DPI, polling rate, illuminazione RGB e rimappatura dei tasti. Swift + SwiftUI, impostazioni salvate sul mouse. Ispirata a razer-macos, dati dei dispositivi da openrazer.</span>
-        <span class="repo-lang"><i style="--lang:#F05138"></i>Swift</span>
+        <span class="repo-name"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.07 1.05A2.5 2.5 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.5 2.5 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.09a.25.25 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg> Razer-macOS-2</span>
+        <span class="repo-desc">App macOS nativa per mouse Razer: DPI, polling rate, illuminazione RGB e rimappatura dei tasti, salvati sul mouse.</span>
       </a>
       <a class="repo-card reveal" href="https://github.com/haartt/LaunchOSorter" target="_blank" rel="noopener">
-        <span class="repo-name"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.07 1.05A2.5 2.5 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.5 2.5 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.09a.25.25 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg>LaunchOSorter</span>
+        <span class="repo-name"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.07 1.05A2.5 2.5 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.5 2.5 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.09a.25.25 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg> LaunchOSorter</span>
         <span class="repo-desc">Ordina, raggruppa e salva il layout di LaunchOS. App macOS nativa, SwiftUI + SQLite.</span>
-        <span class="repo-lang"><i style="--lang:#F05138"></i>Swift</span>
       </a>
     </div>
-
   </section>
 
 
-  <!-- ═══════════════════════════════════════
-       CONTACT
-  ═══════════════════════════════════════ -->
+  <!-- CONTACT -->
   <section id="contact" class="content-section">
 
-    <div class="reveal">
-      <h2 class="contact-cta">Restiamo in contatto!</h2>
+    <div class="section-head reveal">
+      <p class="eyebrow">Contatti</p>
+      <h2 class="section-h">Scrivimi.</h2>
     </div>
 
     <div class="contact-links-row reveal">
       <a href="mailto:fabioantonucci6@icloud.com" class="contact-link-block">
         <span class="contact-link-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg></span>
-        <span class="contact-link-label">Email</span>
+        <span class="label">Email</span>
         <span class="contact-link-val">fabioantonucci6@icloud.com</span>
       </a>
       <a href="https://www.linkedin.com/in/fabio-antonucci-8008522a6/" target="_blank" rel="noopener" class="contact-link-block">
         <span class="contact-link-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.22.79 24 1.77 24h20.45c.98 0 1.78-.78 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></span>
-        <span class="contact-link-label">LinkedIn</span>
+        <span class="label">LinkedIn</span>
         <span class="contact-link-val">Fabio Antonucci</span>
       </a>
       <a href="https://instagram.com/its.haartt" target="_blank" rel="noopener" class="contact-link-block">
         <span class="contact-link-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span>
-        <span class="contact-link-label">Instagram</span>
+        <span class="label">Instagram</span>
         <span class="contact-link-val">@its.haartt</span>
       </a>
       <a href="https://github.com/haartt" target="_blank" rel="noopener" class="contact-link-block">
         <span class="contact-link-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.42c.58.1.79-.25.79-.56v-2.02c-3.2.7-3.88-1.36-3.88-1.36-.53-1.34-1.3-1.7-1.3-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.78 2.73 1.27 3.4.97.1-.76.4-1.27.74-1.56-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.26 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></span>
-        <span class="contact-link-label">GitHub</span>
+        <span class="label">GitHub</span>
         <span class="contact-link-val">haartt</span>
       </a>
     </div>
-
   </section>
 
   </div><!-- /.shell -->
 
-
-  <!-- ═══════════════════════════════════════
-       FOOTER
-  ═══════════════════════════════════════ -->
-  <footer>
-    <span class="footer-left">© Fabio Antonucci · Napoli · 2026</span>
-  </footer>
-
-
-  <script>
-    // ─── Theme toggle (Light ↔ Dark) ──────────────────────────────────────
-    const root = document.documentElement;
-    const btn  = document.getElementById('theme-toggle');
-    const saved = localStorage.getItem('fa-theme');
-    if (saved) root.dataset.theme = saved;
-
-    function syncLabel() {
-      btn.textContent = root.dataset.theme === 'light' ? 'Scuro' : 'Chiaro';
-    }
-    syncLabel();
-
-    btn.addEventListener('click', () => {
-      const next = root.dataset.theme === 'light' ? 'dark' : 'light';
-      root.dataset.theme = next;
-      localStorage.setItem('fa-theme', next);
-      syncLabel();
-    });
-
-
-    // ─── Navbar brand swap ────────────────────────────────────────────────
-    // When the cover image is fully out of view, "hero-pinned" fades out
-    // the HART brand and fades in "Fabio Antonucci".
-    const navbar = document.getElementById('navbar');
-    const cover  = document.getElementById('cover-gallery');
-
-    if (navbar && cover) {
-      new IntersectionObserver(([entry]) => {
-        navbar.classList.toggle('hero-pinned', !entry.isIntersecting);
-      }, { threshold: 0 }).observe(cover);
-    }
-
-
-
-
-    // ─── Scroll reveal ────────────────────────────────────────────────────
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('in');
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.06, rootMargin: '0px 0px -30px 0px' });
-
-    document.querySelectorAll('.reveal').forEach((el, i) => {
-      el.style.transitionDelay = (i % 5) * 0.06 + 's';
-      revealObserver.observe(el);
-    });
-
-
-
-    // ─── Badge tap-to-show tooltip (mobile) ──────────────────────────────
-    document.querySelectorAll('.life-cert-badge').forEach(badge => {
-      badge.addEventListener('click', e => {
-        const isActive = badge.classList.contains('active');
-        document.querySelectorAll('.life-cert-badge.active').forEach(b => b.classList.remove('active'));
-        if (!isActive) badge.classList.add('active');
-        e.stopPropagation();
-      });
-    });
-    document.addEventListener('click', () => {
-      document.querySelectorAll('.life-cert-badge.active').forEach(b => b.classList.remove('active'));
-    });
-
-
-    // ─── About-me timeline: click-through card stack ─────────────────────
-    (function () {
-      const stackEl = document.querySelector('.tl-stack');
-      if (!stackEl) return;
-
-      const deck    = stackEl.querySelector('.tl-deck');
-      const cards   = Array.from(deck.querySelectorAll('.tl-card-stacked'));
-      const dots    = Array.from(stackEl.querySelectorAll('.tl-dot-btn'));
-      const prevBtn = stackEl.querySelector('.tl-nav-prev');
-      const nextBtn = stackEl.querySelector('.tl-nav-next');
-      const counter = stackEl.querySelector('.tl-counter');
-      const total   = cards.length;
-      let current   = 0;
-
-      function render() {
-        cards.forEach((card, i) => {
-          const offset = i - current;
-          card.classList.toggle('is-current', offset === 0);
-          card.classList.toggle('is-prev',    offset < 0);
-          card.classList.toggle('is-peek-1',  offset === 1);
-          card.classList.toggle('is-peek-2',  offset === 2);
-          card.classList.toggle('is-peek-3',  offset === 3);
-          card.classList.toggle('is-hidden',  offset > 3);
-          card.setAttribute('aria-hidden', offset === 0 ? 'false' : 'true');
-        });
-        dots.forEach((dot, i) => {
-          dot.classList.toggle('is-active', i === current);
-          dot.classList.toggle('is-seen', i < current);
-          dot.setAttribute('aria-selected', i === current ? 'true' : 'false');
-        });
-        if (counter) counter.textContent = (current + 1) + ' / ' + total;
-        if (prevBtn) prevBtn.disabled = current === 0;
-        if (nextBtn) nextBtn.disabled = current === total - 1;
-        deck.classList.toggle('at-end', current === total - 1);
-      }
-
-      // Deck is sized once to the tallest card, not per-card — otherwise the
-      // container's height-transition lags behind the (instantly full-height)
-      // incoming card and lets it poke out past the controls row below.
-      function syncDeckHeight() {
-        deck.style.height = Math.max(...cards.map(c => c.offsetHeight)) + 'px';
-      }
-
-      function goTo(index) {
-        current = Math.max(0, Math.min(total - 1, index));
-        render();
-      }
-
-      deck.addEventListener('click', e => {
-        if (e.target.closest('a, .life-cert-badge')) return;
-        if (current < total - 1) goTo(current + 1);
-      });
-
-      deck.addEventListener('keydown', e => {
-        if (e.key === 'ArrowRight' || e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          goTo(current + 1);
-        } else if (e.key === 'ArrowLeft') {
-          e.preventDefault();
-          goTo(current - 1);
-        }
-      });
-
-      prevBtn && prevBtn.addEventListener('click', () => goTo(current - 1));
-      nextBtn && nextBtn.addEventListener('click', () => goTo(current + 1));
-      dots.forEach((dot, i) => dot.addEventListener('click', () => goTo(i)));
-
-      window.addEventListener('resize', syncDeckHeight);
-
-      render();
-      syncDeckHeight();
-    })();
-
-
-    // ─── Scrollspy ────────────────────────────────────────────────────────
-    // Highlights the nav link of the section currently in view. A section
-    // becomes active once its top crosses 35% of the viewport height; at the
-    // very bottom of the page the last section wins regardless.
-    const spyPairs = [...document.querySelectorAll('.nav-links a[href^="#"]')]
-      .map(link => [document.querySelector(link.getAttribute('href')), link])
-      .filter(([section]) => section);
-
-    function updateSpy() {
-      const probe    = window.scrollY + window.innerHeight * 0.35;
-      const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
-      let active = null;
-      for (const [section] of spyPairs) {
-        if (section.getBoundingClientRect().top + window.scrollY <= probe) active = section;
-      }
-      if (atBottom && spyPairs.length) active = spyPairs[spyPairs.length - 1][0];
-      for (const [section, link] of spyPairs) {
-        link.classList.toggle('is-active', section === active);
-      }
-    }
-
-    let spyQueued = false;
-    window.addEventListener('scroll', () => {
-      if (spyQueued) return;
-      spyQueued = true;
-      requestAnimationFrame(() => { updateSpy(); spyQueued = false; });
-    }, { passive: true });
-    window.addEventListener('resize', updateSpy, { passive: true });
-    updateSpy();
-
-
-    // ─── Share PocketChop ─────────────────────────────────────────────────
-    // Native share sheet where available, clipboard fallback elsewhere.
-    const shareBtn = document.getElementById('pc-share');
-    if (shareBtn) {
-      shareBtn.addEventListener('click', async () => {
-        const shareData = {
-          title: 'PocketChop — sample slicer & step sequencer per iPad',
-          text:  'PocketChop di Fabio Antonucci — vincitore della Swift Student Challenge 2026. Sample slicer + sequencer a 64 step, realizzato interamente in Swift Playgrounds.',
-          url:   'https://fabioantonucci.com/#pocketchop',
-        };
-        if (navigator.share) {
-          try { await navigator.share(shareData); } catch (e) { /* user cancelled */ }
-        } else {
-          try {
-            await navigator.clipboard.writeText(shareData.url);
-            const prev = shareBtn.textContent;
-            shareBtn.textContent = 'Link copiato!';
-            setTimeout(() => { shareBtn.textContent = prev; }, 1800);
-          } catch (e) { /* clipboard unavailable */ }
-        }
-      });
-    }
-
-  </script>
-
-  <script>
-  // ─── Cover: pixel mosaic over the artwork ─────────────────────────────
-  // Each cell of the mosaic is a square that shrinks away under the pointer,
-  // revealing the sharp artwork beneath, then pops back in the same order it was
-  // uncovered, so the stroke closes from its start. The render loop only runs while
-  // something is animating, so an idle cover costs nothing.
-  (() => {
-    const IMAGES = {
-      light: 'Resources/artworkLight.png',
-      dark:  'Resources/artworkDark.png'
-    };
-    const CELL      = 24;    // mosaic cell size, px
-    const RADIUS    = 2.6;   // brush radius, in cells
-    const OUT_MS    = 180;   // cell shrink duration
-    const IN_MS     = 320;   // cell pop-back duration
-    const IDLE_MS   = 650;   // pointer still this long → mosaic closes again
-    const CLOSE_MS  = 700;   // max time for the whole trail to close again
-    const INTRO_MS  = 9;     // intro wave delay per diagonal step
-    const MAX_W     = 1600;
-
-    const section = document.getElementById('cover-gallery');
-    const canvas  = document.getElementById('pixelCanvas');
-    if (!section || !canvas) return;
-    const ctx = canvas.getContext('2d');
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    let img, small, W, H, IH, cols, rows, bg;
-    let p, from, to, start, dur;     // per-cell: coverage 0..1 and its tween
-    let erasedAt;                    // per-cell: when the pointer uncovered it
-    let intro = !reduced, raf = 0, idleTimer = 0, px = 0, py = 0;
-
-    // ease-out-back: a little overshoot makes cells "pop" in
-    const popIn  = t => { const c = 1.7; return 1 + (c + 1) * (t - 1) ** 3 + c * (t - 1) ** 2; };
-    const easeIn = t => t * t;
-
-    function layout() {
-      W = Math.max(1, Math.ceil(section.clientWidth));
-      IH = Math.max(1, Math.round(W * img.height / img.width));   // artwork height
-      cols = Math.ceil(W / CELL);
-      rows = Math.ceil(IH / CELL) + 2;   // 2 spare rows: cover the artwork's ragged bottom edge
-      H = rows * CELL;
-      canvas.width = W; canvas.height = H;
-      bg = getComputedStyle(document.body).backgroundColor;
-      const n = cols * rows;
-      p = new Float32Array(n).fill(1);
-      from = new Float32Array(n).fill(1);
-      to = new Float32Array(n).fill(1);
-      start = new Float64Array(n);
-      dur = new Float32Array(n);
-      erasedAt = new Float64Array(n);
-      // one colour per cell; the image is mapped onto the fractional grid so
-      // the last (partial) row and column sample the real bottom/right edge
-      small = document.createElement('canvas');
-      small.width = cols; small.height = rows;
-      // page colour underneath, so transparent parts of the artwork become
-      // cells that blend into the background instead of holes
-      const sctx = small.getContext('2d');
-      sctx.fillStyle = bg;
-      sctx.fillRect(0, 0, cols, rows);
-      sctx.drawImage(img, 0, 0, W / CELL, IH / CELL);
-    }
-
-    function tween(i, target, delay, ms, now) {
-      if (to[i] === target) return;
-      from[i] = p[i]; to[i] = target; start[i] = now + delay; dur[i] = reduced ? 1 : ms;
-    }
-
-    function kick() { if (!raf) raf = requestAnimationFrame(frame); }
-
-    function playIntro() {
-      const now = performance.now();
-      p.fill(0);
-      for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
-        const i = y * cols + x;
-        from[i] = 0; to[i] = 1; start[i] = now + (x + y) * INTRO_MS; dur[i] = IN_MS;
-      }
-      kick();
-    }
-
-    function erase(cx, cy) {
-      const now = performance.now(), r = Math.ceil(RADIUS);
-      for (let y = Math.max(0, (cy | 0) - r); y <= Math.min(rows - 1, (cy | 0) + r); y++)
-        for (let x = Math.max(0, (cx | 0) - r); x <= Math.min(cols - 1, (cx | 0) + r); x++) {
-          const d = Math.hypot(x + 0.5 - cx, y + 0.5 - cy);
-          if (d > RADIUS) continue;
-          const i = y * cols + x;
-          if (to[i] !== 0) erasedAt[i] = now;
-          tween(i, 0, d * 15, OUT_MS, now);   // centre first
-        }
-      kick();
-    }
-
-    // cells close in the order they were uncovered: the start of the stroke
-    // first, replayed (compressed to CLOSE_MS at most) up to the last position
-    function close() {
-      const now = performance.now();
-      let t0 = Infinity, t1 = -Infinity;
-      for (let i = 0; i < p.length; i++) if (to[i] === 0) {
-        t0 = Math.min(t0, erasedAt[i]); t1 = Math.max(t1, erasedAt[i]);
-      }
-      const k = Math.min(1, CLOSE_MS / Math.max(1, t1 - t0));
-      for (let i = 0; i < p.length; i++) {
-        if (to[i] === 0) tween(i, 1, (erasedAt[i] - t0) * k, IN_MS, now);
-      }
-      kick();
-    }
-
-    function frame(now) {
-      raf = 0;
-      let busy = false;
-      for (let i = 0; i < p.length; i++) {
-        if (p[i] === to[i]) continue;
-        const t = (now - start[i]) / dur[i];
-        if (t <= 0) { busy = true; continue; }
-        if (t >= 1) { p[i] = to[i]; continue; }
-        const e = to[i] > from[i] ? popIn(t) : easeIn(t);
-        p[i] = from[i] + (to[i] - from[i]) * e;
-        busy = true;
-      }
-
-      if (intro) ctx.clearRect(0, 0, W, H);
-      else {
-        ctx.fillStyle = bg;
-        ctx.fillRect(0, 0, W, H);
-        ctx.imageSmoothingEnabled = true;
-        ctx.drawImage(img, 0, 0, W, IH);
-      }
-
-      ctx.imageSmoothingEnabled = false;
-      for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
-        const v = p[y * cols + x];
-        if (v <= 0.01) continue;
-        if (Math.abs(v - 1) < 0.001) { ctx.drawImage(small, x, y, 1, 1, x * CELL, y * CELL, CELL, CELL); continue; }
-        const s = CELL * v, o = (CELL - s) / 2;   // shrink around the cell centre
-        ctx.drawImage(small, x, y, 1, 1, x * CELL + o, y * CELL + o, s, s);
-      }
-
-      if (busy) raf = requestAnimationFrame(frame);
-      else if (intro) { intro = false; kick(); }   // one last frame with the sharp layer
-    }
-
-    function loadImage(theme, withIntro) {
-      return fetch(IMAGES[theme])
-        .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.blob(); })
-        .then(blob => createImageBitmap(blob, { resizeWidth: MAX_W, resizeQuality: 'medium' }))
-        .then(bitmap => {
-          img = bitmap;
-          layout();
-          if (withIntro && intro) playIntro(); else { intro = false; kick(); }
-        })
-        .catch(e => console.error('Image load failed:', e));
-    }
-
-    window.setPixelTheme = theme => {
-      if (theme === 'light' || theme === 'dark') loadImage(theme, false);
-    };
-    loadImage(document.documentElement.dataset.theme === 'light' ? 'light' : 'dark', true);
-
-    let resizeTimer = 0;
-    addEventListener('resize', () => {
-      clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(() => { if (img) { layout(); kick(); } }, 120);
-    });
-
-    canvas.addEventListener('pointermove', e => {
-      if (!img || intro) return;
-      const rect = canvas.getBoundingClientRect();
-      px = (e.clientX - rect.left) / rect.width  * W / CELL;
-      py = (e.clientY - rect.top)  / rect.height * H / CELL;
-      erase(px, py);
-      clearTimeout(idleTimer);
-      idleTimer = setTimeout(close, IDLE_MS);
-    });
-    canvas.addEventListener('pointerleave', () => { clearTimeout(idleTimer); idleTimer = setTimeout(close, 200); });
-  })();
-  </script>
+  <footer>© 2026 Fabio Antonucci</footer>
 
 </body>
 </html>
