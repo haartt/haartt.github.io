@@ -50,6 +50,20 @@ document.querySelectorAll('.reveal').forEach((el, i) => {
 });
 
 
+// ─── Badge tap-to-show tooltip (touch screens have no hover) ─────────
+document.querySelectorAll('.life-cert-badge').forEach(badge => {
+  badge.addEventListener('click', e => {
+    const isActive = badge.classList.contains('active');
+    document.querySelectorAll('.life-cert-badge.active').forEach(b => b.classList.remove('active'));
+    if (!isActive) badge.classList.add('active');
+    e.stopPropagation();
+  });
+});
+document.addEventListener('click', () => {
+  document.querySelectorAll('.life-cert-badge.active').forEach(b => b.classList.remove('active'));
+});
+
+
 // ─── About-me timeline: click-through card stack ─────────────────────
 (function () {
   const stackEl = document.querySelector('.tl-stack');
@@ -98,7 +112,7 @@ document.querySelectorAll('.reveal').forEach((el, i) => {
   }
 
   deck.addEventListener('click', e => {
-    if (e.target.closest('a')) return;
+    if (e.target.closest('a, .life-cert-badge')) return;
     if (current < total - 1) goTo(current + 1);
   });
   deck.addEventListener('keydown', e => {
